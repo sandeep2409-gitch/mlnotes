@@ -1,0 +1,2593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ML Exam Answer Bank — Prof. Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #161b27;
+    --card: #1c2333;
+    --border: #2a3348;
+    --accent: #4f9cf9;
+    --accent2: #f97c4f;
+    --gold: #e8c97e;
+    --green: #4ade80;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --short-tag: #7c3aed;
+    --long-tag: #b45309;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  header {
+    background: linear-gradient(135deg, #0d1520 0%, #1a2540 50%, #0d1520 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 40px 32px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(79,156,249,0.03) 40px, rgba(79,156,249,0.03) 80px);
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    letter-spacing: 0.02em;
+    position: relative;
+  }
+  header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-style: italic;
+    font-size: 0.95rem;
+    position: relative;
+  }
+  .tabs {
+    display: flex;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 14px 24px;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  .tab-btn:hover { color: var(--text); background: rgba(255,255,255,0.04); }
+  .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); background: rgba(232,201,126,0.06); }
+  .unit { display: none; padding: 32px; max-width: 960px; margin: 0 auto; }
+  .unit.active { display: block; }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 3px;
+    margin-bottom: 20px;
+    margin-top: 36px;
+  }
+  .section-label.short { background: rgba(124,58,237,0.15); color: #a78bfa; border: 1px solid rgba(124,58,237,0.3); }
+  .section-label.long { background: rgba(180,83,9,0.15); color: #fbbf24; border: 1px solid rgba(180,83,9,0.3); }
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover { border-color: #3a4a6a; }
+  .qa-q {
+    padding: 16px 20px;
+    background: rgba(255,255,255,0.03);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    color: var(--accent);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .qa-q .q-text { flex: 1; }
+  .qa-q .marks {
+    flex-shrink: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    padding: 2px 8px;
+    border-radius: 20px;
+    background: rgba(79,156,249,0.15);
+    color: var(--accent);
+    border: 1px solid rgba(79,156,249,0.3);
+    margin-top: 2px;
+  }
+  .qa-q .marks.short-m { background: rgba(124,58,237,0.15); color: #a78bfa; border-color: rgba(124,58,237,0.3); }
+  .qa-a {
+    padding: 20px 24px;
+    color: var(--text);
+    display: none;
+  }
+  .qa-card.open .qa-a { display: block; }
+  .qa-card.open .qa-q { color: var(--gold); }
+  .chevron { transition: transform 0.2s; font-size: 0.8rem; margin-top: 4px; }
+  .qa-card.open .chevron { transform: rotate(180deg); }
+
+  /* Content styles */
+  .answer h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 1.1rem;
+    margin: 20px 0 8px;
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+  }
+  .answer h3:first-child { margin-top: 0; }
+  .answer p { margin-bottom: 12px; color: var(--text); }
+  .answer ul, .answer ol { margin: 10px 0 12px 24px; }
+  .answer li { margin-bottom: 6px; color: var(--text); }
+  .answer strong { color: var(--green); font-weight: 600; }
+  .answer em { color: var(--accent2); font-style: italic; }
+  .answer .def-box {
+    background: rgba(79,156,249,0.08);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-style: italic;
+  }
+  .answer .formula {
+    background: rgba(232,201,126,0.08);
+    border: 1px solid rgba(232,201,126,0.25);
+    padding: 12px 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--gold);
+    text-align: center;
+  }
+  .answer table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 0.9rem;
+  }
+  .answer th {
+    background: rgba(79,156,249,0.15);
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+  .answer td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .answer tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .diagram-wrap {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .diagram-wrap .caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 10px;
+    font-style: italic;
+  }
+  svg text { font-family: 'Source Serif 4', serif; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; }
+  @media(max-width:600px) { .two-col { grid-template-columns: 1fr; } body { font-size: 14px; } header h1 { font-size: 1.6rem; } .unit { padding: 16px; } }
+  .tag { display: inline-block; background: rgba(74,222,128,0.12); color: var(--green); border: 1px solid rgba(74,222,128,0.3); border-radius: 3px; font-size: 0.75rem; padding: 1px 8px; font-family: 'JetBrains Mono', monospace; margin-right: 6px; vertical-align: middle; }
+  .note { background: rgba(249,124,79,0.08); border: 1px solid rgba(249,124,79,0.25); border-radius: 6px; padding: 10px 14px; margin: 10px 0; color: #fca97c; font-size: 0.9rem; }
+  hr.divider { border: none; border-top: 1px dashed var(--border); margin: 20px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Machine Learning — Complete Answer Bank</h1>
+  <p>50-Year Expert Edition &nbsp;|&nbsp; 2-Mark Shorts &amp; 10-Mark Essays &nbsp;|&nbsp; Units 1–5</p>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="showUnit('u1')">Unit 1 — Foundations</button>
+  <button class="tab-btn" onclick="showUnit('u2')">Unit 2 — Proximity &amp; KNN</button>
+  <button class="tab-btn" onclick="showUnit('u3')">Unit 3 — Trees &amp; Bayes</button>
+  <button class="tab-btn" onclick="showUnit('u4')">Unit 4 — Classifiers</button>
+  <button class="tab-btn" onclick="showUnit('u5')">Unit 5 — Clustering</button>
+</div>
+
+<!-- ==================== UNIT 1 ==================== -->
+<div id="u1" class="unit active">
+
+  <div class="section-label short">◈ Short Answer Questions — 2 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">a) Write short notes on evolution of Machine Learning</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>Machine Learning evolved from <strong>Artificial Intelligence</strong> research in the 1950s, beginning with Arthur Samuel's checkers-playing program (1959) which coined the term "Machine Learning."
+      The 1980s saw the rise of <strong>neural networks</strong> and backpropagation, while the 1990s brought statistical methods like SVMs and decision trees.
+      The 2000s witnessed the explosion of <strong>Big Data</strong>, enabling deeper learning, and the 2010s ushered in the <strong>Deep Learning revolution</strong> (AlexNet 2012, GPT, etc.) powered by GPUs and massive datasets.
+      Today, ML is at the core of AI systems including LLMs, autonomous vehicles, medical diagnosis, and recommendation engines.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">b) What are the applications of Machine Learning?</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>ML is applied across countless domains: <strong>Healthcare</strong> (disease diagnosis, drug discovery), <strong>Finance</strong> (fraud detection, stock prediction), <strong>NLP</strong> (language translation, chatbots, sentiment analysis), and <strong>Computer Vision</strong> (face recognition, object detection).
+      Other areas include <strong>Recommendation Systems</strong> (Netflix, Amazon), <strong>Autonomous Vehicles</strong>, <strong>Speech Recognition</strong> (Siri, Alexa), and <strong>Cybersecurity</strong> (anomaly detection, intrusion detection).
+      ML is also heavily used in <strong>Agriculture</strong> (crop yield prediction), <strong>Manufacturing</strong> (predictive maintenance), and <strong>Education</strong> (adaptive learning platforms).
+      Virtually every industry now leverages ML to automate decision-making and extract insights from data.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">c) Write short notes on "Learning by Rote"</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Learning by Rote</strong> (also called rote learning or memorization-based learning) is the simplest form of machine learning where the system <em>directly stores every training example</em> and retrieves the answer by exact matching — no generalization occurs.
+      The system uses a perfect memory: if the exact input is seen again, the correct output is returned; if the input is unseen, no answer can be given.
+      It is analogous to a lookup table — extremely fast at retrieval but <strong>zero generalization</strong> ability, making it impractical for real-world datasets.
+      This concept is the starting point for understanding why modern ML focuses on learning patterns rather than memorizing data.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">d) Define: i) Model Selection &nbsp; ii) Model Learning &nbsp; iii) Model Evaluation</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>i) Model Selection:</strong> The process of choosing the best algorithm or hypothesis space (e.g., linear vs. polynomial, SVM vs. decision tree) based on the problem type, data size, and performance metrics — often via cross-validation.</p>
+      <p><strong>ii) Model Learning (Training):</strong> The phase where the selected algorithm is exposed to training data and iteratively adjusts its internal parameters (weights, thresholds, splits) to minimize a loss function and learn the underlying patterns.</p>
+      <p><strong>iii) Model Evaluation:</strong> The final stage where the trained model is tested on unseen (test) data using metrics such as accuracy, precision, recall, F1-score, or RMSE to measure real-world generalization performance.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">e) What are the datasets used for classification?</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>Benchmark classification datasets widely used in ML include the <strong>Iris Dataset</strong> (3-class flower species classification), <strong>MNIST</strong> (handwritten digit recognition, 70,000 images), and the <strong>CIFAR-10/100</strong> dataset (image classification with 10/100 categories).
+      Other popular ones are the <strong>Breast Cancer Wisconsin</strong> dataset (binary: malignant/benign), <strong>20 Newsgroups</strong> (text classification), and the <strong>Adult Income</strong> dataset (binary income prediction).
+      In practice, datasets are split into <strong>Training set</strong> (~70%), <strong>Validation set</strong> (~10%), and <strong>Test set</strong> (~20%) to ensure unbiased evaluation.
+      Each dataset must have labeled target classes, adequate size, and class balance for reliable classifier training.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">f) What is Feature Engineering?</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Feature Engineering</strong> is the process of using domain knowledge to <em>select, transform, create, or extract</em> relevant input variables (features) from raw data to improve ML model performance.
+      It includes techniques like <strong>feature extraction</strong> (deriving new features from existing ones), <strong>feature selection</strong> (removing irrelevant/redundant features), <strong>normalization/scaling</strong>, and <strong>encoding</strong> categorical variables.
+      Good feature engineering can dramatically improve a model's accuracy, reduce training time, and eliminate noise — a mediocre algorithm with great features often outperforms a powerful algorithm with poor ones.
+      It is often described as the most time-consuming yet highest-impact step in the entire ML pipeline.</p>
+    </div></div>
+  </div>
+
+  <!-- LONG ANSWERS UNIT 1 -->
+  <div class="section-label long">◈ Long Answer Questions — 10 Marks Each</div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">1. Explain in detail about Paradigms of Machine Learning</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <p>A <strong>paradigm of Machine Learning</strong> refers to a fundamental approach or strategy by which a machine learning system acquires knowledge, learns patterns, and makes predictions. There are four major paradigms:</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 700 340" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <rect width="700" height="340" fill="none"/>
+          <!-- Central node -->
+          <ellipse cx="350" cy="170" rx="80" ry="36" fill="#1a2d4a" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="350" y="165" text-anchor="middle" fill="#4f9cf9" font-size="13" font-weight="bold">ML</text>
+          <text x="350" y="181" text-anchor="middle" fill="#4f9cf9" font-size="13" font-weight="bold">Paradigms</text>
+          <!-- Supervised -->
+          <rect x="30" y="20" width="160" height="70" rx="8" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="110" y="48" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="bold">SUPERVISED</text>
+          <text x="110" y="65" text-anchor="middle" fill="#94a3b8" font-size="10">Labeled Data</text>
+          <text x="110" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">Classification/Regression</text>
+          <line x1="190" y1="70" x2="272" y2="150" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4"/>
+          <!-- Unsupervised -->
+          <rect x="510" y="20" width="160" height="70" rx="8" fill="#2a1a2e" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="590" y="48" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="bold">UNSUPERVISED</text>
+          <text x="590" y="65" text-anchor="middle" fill="#94a3b8" font-size="10">Unlabeled Data</text>
+          <text x="590" y="80" text-anchor="middle" fill="#94a3b8" font-size="10">Clustering/Density</text>
+          <line x1="510" y1="70" x2="428" y2="150" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4"/>
+          <!-- Reinforcement -->
+          <rect x="30" y="250" width="160" height="70" rx="8" fill="#2a1f10" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="110" y="278" text-anchor="middle" fill="#f97c4f" font-size="12" font-weight="bold">REINFORCEMENT</text>
+          <text x="110" y="295" text-anchor="middle" fill="#94a3b8" font-size="10">Agent + Environment</text>
+          <text x="110" y="310" text-anchor="middle" fill="#94a3b8" font-size="10">Reward/Penalty</text>
+          <line x1="190" y1="270" x2="272" y2="195" stroke="#f97c4f" stroke-width="1.5" stroke-dasharray="4"/>
+          <!-- Semi-supervised -->
+          <rect x="510" y="250" width="160" height="70" rx="8" fill="#1a2a2a" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="590" y="273" text-anchor="middle" fill="#e8c97e" font-size="12" font-weight="bold">SEMI-SUPERVISED</text>
+          <text x="590" y="290" text-anchor="middle" fill="#94a3b8" font-size="10">Few Labels +</text>
+          <text x="590" y="305" text-anchor="middle" fill="#94a3b8" font-size="10">Many Unlabeled</text>
+          <line x1="510" y1="275" x2="428" y2="195" stroke="#e8c97e" stroke-width="1.5" stroke-dasharray="4"/>
+        </svg>
+        <p class="caption">Fig 1: Four Paradigms of Machine Learning</p>
+      </div>
+
+      <h3>1. Supervised Learning</h3>
+      <p>The algorithm learns from a <strong>labeled training dataset</strong> — each input has a corresponding correct output. The model learns the mapping f(x) → y by minimizing prediction error.</p>
+      <ul>
+        <li><em>Classification:</em> Output is a discrete class (spam/not spam, cat/dog)</li>
+        <li><em>Regression:</em> Output is a continuous value (house price, temperature)</li>
+        <li><em>Algorithms:</em> Decision Trees, SVM, Neural Networks, Linear Regression</li>
+        <li><em>Example:</em> Training email spam detector using 10,000 labeled emails</li>
+      </ul>
+
+      <h3>2. Unsupervised Learning</h3>
+      <p>The algorithm works with <strong>unlabeled data</strong> and discovers hidden structure or patterns on its own without any predefined target variable.</p>
+      <ul>
+        <li><em>Clustering:</em> Grouping similar data points (K-Means, DBSCAN)</li>
+        <li><em>Dimensionality Reduction:</em> PCA, t-SNE — reducing feature space</li>
+        <li><em>Association:</em> Market basket analysis (Apriori algorithm)</li>
+        <li><em>Example:</em> Grouping customers into segments without predefined categories</li>
+      </ul>
+
+      <h3>3. Reinforcement Learning</h3>
+      <p>An <strong>agent</strong> interacts with an <strong>environment</strong>, takes actions, receives rewards or penalties, and learns an optimal policy to maximize cumulative reward over time.</p>
+      <ul>
+        <li><em>Key components:</em> Agent, Environment, State, Action, Reward, Policy</li>
+        <li><em>Algorithms:</em> Q-Learning, SARSA, Deep Q-Networks (DQN)</li>
+        <li><em>Example:</em> AlphaGo defeating world chess champions; robot navigation</li>
+      </ul>
+
+      <h3>4. Semi-Supervised Learning</h3>
+      <p>Combines a <strong>small amount of labeled data</strong> with a <strong>large amount of unlabeled data</strong> during training — a practical middle ground when labeling is expensive.</p>
+      <ul>
+        <li><em>Example:</em> Medical imaging where few expert annotations exist</li>
+        <li><em>Techniques:</em> Label propagation, self-training, generative models</li>
+      </ul>
+
+      <h3>Comparison Table</h3>
+      <table>
+        <tr><th>Paradigm</th><th>Data Type</th><th>Goal</th><th>Example</th></tr>
+        <tr><td>Supervised</td><td>Labeled</td><td>Predict output</td><td>Spam filter</td></tr>
+        <tr><td>Unsupervised</td><td>Unlabeled</td><td>Find structure</td><td>Customer segmentation</td></tr>
+        <tr><td>Reinforcement</td><td>Reward signals</td><td>Maximize reward</td><td>Game playing AI</td></tr>
+        <tr><td>Semi-supervised</td><td>Few labels + many unlabeled</td><td>Leverage both</td><td>Medical imaging</td></tr>
+      </table>
+
+      <div class="note">📌 Exam Tip: Always mention the <strong>feedback mechanism</strong> — supervised uses explicit labels, RL uses reward signals, unsupervised uses no feedback.</div>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">2. Describe in detail: i) Supervised ii) Unsupervised iii) Reinforcement Learning</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>i) Supervised Learning</h3>
+      <div class="def-box">"Supervised learning is a type of ML where the model is trained on input-output pairs (x, y) and learns to predict the output for new inputs."</div>
+      <p><strong>Working:</strong> The algorithm is provided with a training set D = {(x₁,y₁), (x₂,y₂), ..., (xₙ,yₙ)}. It learns a function f such that f(xᵢ) ≈ yᵢ by minimizing a loss function (e.g., MSE for regression, cross-entropy for classification).</p>
+      <ul>
+        <li><strong>Types:</strong> Binary Classification, Multi-class Classification, Regression</li>
+        <li><strong>Algorithms:</strong> Linear/Logistic Regression, SVM, Decision Trees, KNN, Neural Networks</li>
+        <li><strong>Advantages:</strong> Clear performance metric, well-understood math</li>
+        <li><strong>Disadvantages:</strong> Requires large amounts of labeled data (expensive to obtain)</li>
+        <li><strong>Examples:</strong> Email spam detection, house price prediction, medical diagnosis</li>
+      </ul>
+
+      <h3>ii) Unsupervised Learning</h3>
+      <div class="def-box">"Unsupervised learning discovers hidden patterns or intrinsic structures in data without any labeled responses."</div>
+      <p><strong>Working:</strong> Given only input data X = {x₁, x₂, ..., xₙ} with NO labels, the algorithm finds natural groupings, distributions, or compact representations.</p>
+      <ul>
+        <li><strong>Types:</strong> Clustering, Dimensionality Reduction, Anomaly Detection, Association Mining</li>
+        <li><strong>Algorithms:</strong> K-Means, DBSCAN, PCA, Autoencoders, Apriori, GMM</li>
+        <li><strong>Advantages:</strong> No labeling cost; can discover unknown structure</li>
+        <li><strong>Disadvantages:</strong> Difficult to evaluate; results may be ambiguous</li>
+        <li><strong>Examples:</strong> Customer segmentation, topic modeling, gene expression analysis</li>
+      </ul>
+
+      <h3>iii) Reinforcement Learning (RL)</h3>
+      <div class="def-box">"Reinforcement Learning is a goal-directed computational approach where an agent learns to act optimally in an environment by receiving rewards or penalties for its actions."</div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:520px">
+          <!-- Agent box -->
+          <rect x="40" y="70" width="140" height="60" rx="8" fill="#162b1e" stroke="#4ade80" stroke-width="2"/>
+          <text x="110" y="97" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="bold">AGENT</text>
+          <text x="110" y="117" text-anchor="middle" fill="#94a3b8" font-size="11">(Learns Policy)</text>
+          <!-- Environment box -->
+          <rect x="380" y="70" width="140" height="60" rx="8" fill="#2a1a2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="450" y="97" text-anchor="middle" fill="#a78bfa" font-size="14" font-weight="bold">ENVIRONMENT</text>
+          <text x="450" y="117" text-anchor="middle" fill="#94a3b8" font-size="11">(World/Simulator)</text>
+          <!-- Action arrow -->
+          <path d="M 180 90 Q 280 40 380 90" stroke="#f97c4f" stroke-width="2" fill="none" marker-end="url(#arr1)"/>
+          <text x="280" y="52" text-anchor="middle" fill="#f97c4f" font-size="11">Action (aₜ)</text>
+          <!-- Reward+State arrow -->
+          <path d="M 380 110 Q 280 170 180 110" stroke="#4f9cf9" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          <text x="280" y="175" text-anchor="middle" fill="#4f9cf9" font-size="11">State (sₜ₊₁) + Reward (rₜ)</text>
+          <defs>
+            <marker id="arr1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#f97c4f"/>
+            </marker>
+            <marker id="arr2" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#4f9cf9"/>
+            </marker>
+          </defs>
+        </svg>
+        <p class="caption">Fig 2: Agent-Environment Interaction Loop in Reinforcement Learning</p>
+      </div>
+
+      <ul>
+        <li><strong>Policy (π):</strong> Strategy that maps states to actions</li>
+        <li><strong>Value Function V(s):</strong> Expected cumulative reward from state s</li>
+        <li><strong>Q-Function Q(s,a):</strong> Expected reward for taking action a in state s</li>
+        <li><strong>Algorithms:</strong> Q-Learning, SARSA, Actor-Critic, PPO</li>
+        <li><strong>Examples:</strong> AlphaGo, self-driving cars, robot arm manipulation, game AI</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">3. What is Machine Learning? Explain the stages involved in an ML system.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition of Machine Learning</h3>
+      <div class="def-box">Tom Mitchell (1997): "A computer program is said to learn from experience E with respect to task T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E."</div>
+      <p>In simpler terms, ML is the science of enabling computers to learn from data and improve their performance without being explicitly programmed for each task.</p>
+
+      <h3>Stages of an ML System</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 680 120" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:680px">
+          <defs>
+            <marker id="a" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#4f9cf9"/>
+            </marker>
+          </defs>
+          <!-- Stage boxes -->
+          <rect x="5" y="35" width="90" height="50" rx="6" fill="#1a2540" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="50" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Data</text>
+          <text x="50" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Collection</text>
+          <line x1="95" y1="60" x2="112" y2="60" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <rect x="113" y="35" width="90" height="50" rx="6" fill="#1a2540" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="158" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Data</text>
+          <text x="158" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Pre-processing</text>
+          <line x1="203" y1="60" x2="220" y2="60" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <rect x="221" y="35" width="90" height="50" rx="6" fill="#1a2540" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="266" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Feature</text>
+          <text x="266" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Engineering</text>
+          <line x1="311" y1="60" x2="328" y2="60" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <rect x="329" y="35" width="90" height="50" rx="6" fill="#1a2540" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="374" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Model</text>
+          <text x="374" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Selection</text>
+          <line x1="419" y1="60" x2="436" y2="60" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <rect x="437" y="35" width="90" height="50" rx="6" fill="#1a2540" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="482" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Training</text>
+          <text x="482" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">&amp; Tuning</text>
+          <line x1="527" y1="60" x2="544" y2="60" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#a)"/>
+
+          <rect x="545" y="35" width="130" height="50" rx="6" fill="#1a2540" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="610" y="57" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Evaluation &amp;</text>
+          <text x="610" y="72" text-anchor="middle" fill="#e2e8f0" font-size="9.5">Deployment</text>
+        </svg>
+        <p class="caption">Fig 3: Stages of a Machine Learning System Pipeline</p>
+      </div>
+
+      <h3>Stage 1: Data Collection</h3>
+      <p>Raw data is gathered from sources like databases, APIs, sensors, web scraping, or surveys. Data quality — accuracy, completeness, consistency — directly determines model quality (<em>"garbage in, garbage out"</em>).</p>
+
+      <h3>Stage 2: Data Pre-processing</h3>
+      <p>Raw data is cleaned and transformed: <strong>handling missing values</strong> (imputation/removal), <strong>removing duplicates</strong>, <strong>outlier detection</strong>, <strong>normalization/standardization</strong>, and <strong>encoding categorical features</strong>.</p>
+
+      <h3>Stage 3: Feature Engineering</h3>
+      <p>Relevant features are selected, created, or transformed. Techniques: PCA for dimensionality reduction, polynomial features, log-transforms, one-hot encoding. Bad features = poor models regardless of algorithm.</p>
+
+      <h3>Stage 4: Model Selection</h3>
+      <p>The appropriate algorithm is chosen based on: problem type (classification/regression/clustering), data size, interpretability requirements, and computational constraints. Often multiple models are tried.</p>
+
+      <h3>Stage 5: Model Training &amp; Tuning</h3>
+      <p>The selected model is trained on training data using optimization (e.g., gradient descent). <strong>Hyperparameter tuning</strong> (grid search, random search, Bayesian optimization) is performed to find optimal settings. Cross-validation prevents overfitting.</p>
+
+      <h3>Stage 6: Evaluation &amp; Deployment</h3>
+      <p>The trained model is evaluated on unseen test data using appropriate metrics (accuracy, F1, AUC-ROC for classification; RMSE, MAE for regression). Once satisfactory, the model is deployed to production via APIs, embedded systems, or cloud services. Monitoring for model drift is essential post-deployment.</p>
+
+      <table>
+        <tr><th>Stage</th><th>Key Activity</th><th>Tools/Techniques</th></tr>
+        <tr><td>Collection</td><td>Gather raw data</td><td>Web scraping, SQL, APIs</td></tr>
+        <tr><td>Pre-processing</td><td>Clean & transform</td><td>Pandas, Scikit-learn</td></tr>
+        <tr><td>Feature Engineering</td><td>Select/create features</td><td>PCA, SelectKBest</td></tr>
+        <tr><td>Model Selection</td><td>Choose algorithm</td><td>Cross-validation, GridSearch</td></tr>
+        <tr><td>Training</td><td>Learn parameters</td><td>Gradient Descent, Adam</td></tr>
+        <tr><td>Evaluation</td><td>Measure performance</td><td>F1, RMSE, Confusion Matrix</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">4. Discuss about Datasets used in Machine Learning in detail.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <p>A <strong>dataset</strong> in machine learning is a structured collection of data instances (samples/examples) described by features (attributes) and optionally associated target labels, used to train, validate, and test ML models.</p>
+
+      <h3>Types of Datasets</h3>
+      <h3>1. Training Dataset</h3>
+      <p>The primary dataset used to <strong>fit the model parameters</strong>. Typically 60–80% of total data. The model sees this data during learning and adjusts its weights based on it.</p>
+
+      <h3>2. Validation Dataset</h3>
+      <p>Used during training to tune <strong>hyperparameters</strong> and monitor overfitting. Typically 10–20% of data. The model does NOT learn from validation data — it's used to select the best configuration.</p>
+
+      <h3>3. Test Dataset</h3>
+      <p>Completely <strong>held-out, unseen data</strong> used only after training is complete to estimate real-world performance. Gives an unbiased estimate of the generalization error. Typically 10–20% of data.</p>
+
+      <div class="formula">Total Data → [60–70% Training] [10–20% Validation] [10–20% Test]</div>
+
+      <h3>Dataset Characteristics</h3>
+      <table>
+        <tr><th>Property</th><th>Description</th></tr>
+        <tr><td>Size</td><td>Number of instances (rows). More data → better generalization</td></tr>
+        <tr><td>Dimensionality</td><td>Number of features (columns). High dimensions → curse of dimensionality</td></tr>
+        <tr><td>Class Balance</td><td>Distribution of class labels. Imbalanced data → biased models</td></tr>
+        <tr><td>Noise</td><td>Measurement errors or irrelevant data points</td></tr>
+        <tr><td>Missing Values</td><td>Absent feature values requiring imputation strategies</td></tr>
+      </table>
+
+      <h3>Types of Data in Datasets</h3>
+      <ul>
+        <li><strong>Numerical (Continuous):</strong> Temperature, price, age — measured on a scale</li>
+        <li><strong>Categorical (Nominal):</strong> Color, country, gender — no inherent order</li>
+        <li><strong>Ordinal:</strong> Rating (1–5 stars) — ordered but non-uniform intervals</li>
+        <li><strong>Time-series:</strong> Stock prices, sensor readings — sequential dependency</li>
+        <li><strong>Image/Text/Audio:</strong> Unstructured data requiring special representation</li>
+      </ul>
+
+      <h3>Famous Benchmark Datasets</h3>
+      <table>
+        <tr><th>Dataset</th><th>Task</th><th>Size</th><th>Description</th></tr>
+        <tr><td>Iris</td><td>Classification</td><td>150 samples</td><td>3 flower species, 4 features</td></tr>
+        <tr><td>MNIST</td><td>Image Classification</td><td>70,000 images</td><td>Handwritten digits 0–9</td></tr>
+        <tr><td>Boston Housing</td><td>Regression</td><td>506 samples</td><td>House price prediction</td></tr>
+        <tr><td>ImageNet</td><td>Image Classification</td><td>1.2M images</td><td>1000 object categories</td></tr>
+        <tr><td>UCI ML Repository</td><td>Various</td><td>Hundreds of datasets</td><td>General purpose benchmark</td></tr>
+      </table>
+
+      <h3>Data Imbalance and Solutions</h3>
+      <p>When one class has far more samples than another, models become biased. Solutions include:</p>
+      <ul>
+        <li><strong>Oversampling:</strong> SMOTE — synthetic minority oversampling</li>
+        <li><strong>Undersampling:</strong> Randomly reduce majority class instances</li>
+        <li><strong>Class weights:</strong> Penalize misclassification of minority class more</li>
+      </ul>
+
+      <h3>Cross-Validation</h3>
+      <p><strong>K-Fold Cross Validation</strong> divides data into K subsets. The model is trained K times, each time using a different fold as validation and the rest as training. Final performance is the average over K folds — maximizes data usage and gives reliable estimates.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">5. What is the need for Feature Engineering in ML? Explain in detail.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Feature Engineering is the process of using domain knowledge to extract, transform, construct, and select features from raw data that make machine learning algorithms work better."</div>
+
+      <h3>Why is Feature Engineering Needed?</h3>
+      <ul>
+        <li><strong>Raw data is rarely ML-ready:</strong> Real-world data contains noise, irrelevant columns, mixed formats, and missing values</li>
+        <li><strong>Algorithm sensitivity:</strong> Most ML algorithms are sensitive to the scale, form, and relevance of input features</li>
+        <li><strong>Curse of dimensionality:</strong> Too many features increase complexity and degrade performance</li>
+        <li><strong>Domain knowledge encapsulation:</strong> Experts can encode business logic into features that algorithms cannot discover automatically</li>
+        <li><strong>Performance multiplier:</strong> A simple model with excellent features beats a complex model with poor features</li>
+      </ul>
+
+      <h3>Feature Engineering Techniques</h3>
+
+      <h3>1. Feature Extraction</h3>
+      <p>Deriving new informative features from existing raw data:</p>
+      <ul>
+        <li>From a datetime column: extract <em>hour, day-of-week, month, is_weekend</em></li>
+        <li>From text: TF-IDF scores, word embeddings (Word2Vec, BERT)</li>
+        <li>From images: edge histograms, HOG features, CNN embeddings</li>
+      </ul>
+
+      <h3>2. Feature Transformation</h3>
+      <p>Changing the scale or distribution of features:</p>
+      <ul>
+        <li><strong>Normalization (Min-Max Scaling):</strong> Rescales to [0, 1] — x' = (x - xₘᵢₙ)/(xₘₐₓ - xₘᵢₙ)</li>
+        <li><strong>Standardization (Z-score):</strong> x' = (x - μ)/σ — zero mean, unit variance</li>
+        <li><strong>Log Transform:</strong> Reduces skewness in right-skewed distributions</li>
+        <li><strong>Polynomial Features:</strong> Add x², x³, x₁×x₂ to capture nonlinear relationships</li>
+      </ul>
+
+      <h3>3. Feature Selection</h3>
+      <p>Choosing the most relevant subset of features to reduce noise and dimensionality:</p>
+      <ul>
+        <li><strong>Filter Methods:</strong> Correlation coefficient, Chi-square test, Mutual Information — rank features independently</li>
+        <li><strong>Wrapper Methods:</strong> Forward selection, Backward elimination, RFE — evaluate subsets using a model</li>
+        <li><strong>Embedded Methods:</strong> LASSO regularization, feature importance from Random Forests — selection during training</li>
+      </ul>
+
+      <h3>4. Handling Categorical Features</h3>
+      <ul>
+        <li><strong>One-Hot Encoding:</strong> Creates binary columns for each category (for nominal data)</li>
+        <li><strong>Label Encoding:</strong> Assigns integers to categories (for ordinal data)</li>
+        <li><strong>Target Encoding:</strong> Replace category with mean of target variable</li>
+      </ul>
+
+      <h3>5. Handling Missing Values</h3>
+      <ul>
+        <li><strong>Mean/Median/Mode imputation</strong> — fill with central tendency</li>
+        <li><strong>KNN imputation</strong> — fill using nearest neighbors</li>
+        <li><strong>Drop rows/columns</strong> — when missingness &gt;60%</li>
+        <li><strong>Add indicator column</strong> — flag that value was missing</li>
+      </ul>
+
+      <h3>6. Dimensionality Reduction</h3>
+      <p><strong>PCA (Principal Component Analysis):</strong> Projects high-dimensional data onto a lower-dimensional subspace of maximum variance, reducing computational cost while retaining most information.</p>
+
+      <h3>Impact of Good Feature Engineering</h3>
+      <table>
+        <tr><th>Benefit</th><th>Effect</th></tr>
+        <tr><td>Better accuracy</td><td>Relevant features reduce bias and variance</td></tr>
+        <tr><td>Faster training</td><td>Fewer features = less computation</td></tr>
+        <tr><td>Better interpretability</td><td>Meaningful features → explainable model</td></tr>
+        <tr><td>Prevents overfitting</td><td>Removing noise features reduces variance</td></tr>
+      </table>
+
+      <div class="note">📌 Andrew Ng famously said: "Coming up with features is difficult, time-consuming, requires expert knowledge. Applied ML is basically feature engineering."</div>
+    </div></div>
+  </div>
+
+</div>
+
+<!-- ==================== UNIT 2 ==================== -->
+<div id="u2" class="unit">
+  <div class="section-label short">◈ Short Answer Questions — 2 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">a) Define: i) Euclidean Distance &nbsp; ii) Cosine Similarity &nbsp; iii) Jaccard Similarity</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>i) Euclidean Distance:</strong> The straight-line distance between two points in n-dimensional space. For points A = (a₁,...,aₙ) and B = (b₁,...,bₙ):</p>
+      <div class="formula">d(A,B) = √[Σᵢ(aᵢ - bᵢ)²]</div>
+      <p><strong>ii) Cosine Similarity:</strong> Measures the angle between two vectors — ignores magnitude, focuses on orientation. Value ranges from -1 (opposite) to +1 (identical):</p>
+      <div class="formula">cos(A,B) = (A·B) / (||A|| × ||B||)</div>
+      <p><strong>iii) Jaccard Similarity:</strong> Measures overlap between two sets — ratio of intersection to union size. Commonly used for binary or set data:</p>
+      <div class="formula">J(A,B) = |A ∩ B| / |A ∪ B|</div>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">b) Explain Hamming Distance with an example.</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Hamming Distance</strong> is the number of positions at which two strings of equal length differ — it counts the minimum number of substitutions required to change one string into the other.
+      It is primarily used for <strong>binary data</strong>, categorical attributes, or error detection in digital communications.
+      <em>Example:</em> "KAROLIN" vs "KATHRIN" → differ at positions 2 (A≠A? no), 3 (R≠T), 4 (O≠H), 5 (L≠R), 6 (I≠I? no) → Hamming Distance = 3.
+      For binary vectors: [1,0,1,1,0] vs [1,1,0,1,1] → differ at positions 2,3,5 → Hamming Distance = 3.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">c) Define: i) Mean Squared Error (MSE) &nbsp; ii) Mean Absolute Error (MAE)</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>i) MSE (Mean Squared Error):</strong> Average of squared differences between actual and predicted values. Penalizes large errors more heavily due to squaring:</p>
+      <div class="formula">MSE = (1/n) × Σᵢ(yᵢ - ŷᵢ)²</div>
+      <p><strong>ii) MAE (Mean Absolute Error):</strong> Average of absolute differences between actual and predicted values. More robust to outliers than MSE — all errors weighted equally:</p>
+      <div class="formula">MAE = (1/n) × Σᵢ|yᵢ - ŷᵢ|</div>
+      <p>MSE is differentiable everywhere (useful for gradient-based optimization); MAE is not differentiable at 0 but is more interpretable in original units.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">d) Write short notes on Performance of Classifiers.</span>
+      <span class="marks short-m">2 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>Classifier performance is evaluated using a <strong>Confusion Matrix</strong> which records True Positives (TP), True Negatives (TN), False Positives (FP), and False Negatives (FN) to derive key metrics.
+      <strong>Accuracy</strong> = (TP+TN)/(TP+TN+FP+FN); <strong>Precision</strong> = TP/(TP+FP); <strong>Recall</strong> = TP/(TP+FN); <strong>F1-Score</strong> = 2×(Precision×Recall)/(Precision+Recall).
+      The <strong>ROC Curve</strong> plots True Positive Rate vs False Positive Rate, and the <strong>AUC</strong> (Area Under Curve) summarizes overall classifier quality — AUC = 1.0 is perfect, AUC = 0.5 is random guessing.
+      For imbalanced datasets, F1-Score and AUC-ROC are far more informative than raw accuracy alone.</p>
+    </div></div>
+  </div>
+
+  <div class="section-label long">◈ Long Answer Questions — 10 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">1. What are Proximity Measures? Explain types popularly used in ML algorithms.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"A Proximity Measure quantifies the degree of closeness or similarity (or dissimilarity/distance) between two data objects, and is fundamental to algorithms like KNN, clustering, and information retrieval."</div>
+
+      <h3>Two Categories</h3>
+      <ul>
+        <li><strong>Similarity Measures:</strong> Higher value = more similar (range often 0 to 1). E.g., Cosine Similarity, Jaccard Coefficient</li>
+        <li><strong>Dissimilarity/Distance Measures:</strong> Higher value = more different (range 0 to ∞). E.g., Euclidean, Manhattan distance</li>
+      </ul>
+
+      <h3>1. Euclidean Distance (L₂ Norm)</h3>
+      <p>The most commonly used distance — straight-line distance in n-dimensional space:</p>
+      <div class="formula">d(x,y) = √[Σᵢ(xᵢ - yᵢ)²]</div>
+      <p><strong>Use cases:</strong> KNN, K-Means, SVM kernels. <strong>Limitation:</strong> Sensitive to scale — features must be normalized first.</p>
+
+      <h3>2. Manhattan Distance (L₁ Norm / City-block)</h3>
+      <p>Sum of absolute differences — like navigating a city grid:</p>
+      <div class="formula">d(x,y) = Σᵢ|xᵢ - yᵢ|</div>
+      <p><strong>Use cases:</strong> Robust to outliers, used in LASSO regularization, image processing.</p>
+
+      <h3>3. Minkowski Distance (Lₚ Norm)</h3>
+      <p>Generalization of both Euclidean and Manhattan distances:</p>
+      <div class="formula">d(x,y) = (Σᵢ|xᵢ - yᵢ|ᵖ)^(1/p)</div>
+      <p>When p=1 → Manhattan; when p=2 → Euclidean; when p→∞ → Chebyshev (max coordinate difference)</p>
+
+      <h3>4. Cosine Similarity</h3>
+      <p>Measures the angle between two vectors — magnitude-independent. Critical for text and document similarity:</p>
+      <div class="formula">cos_sim(A,B) = (A·B) / (||A|| × ||B||)</div>
+      <p><strong>Use cases:</strong> Document similarity, recommendation systems, word embeddings.</p>
+
+      <h3>5. Jaccard Coefficient</h3>
+      <p>Set-based similarity metric — ratio of intersection to union:</p>
+      <div class="formula">J(A,B) = |A ∩ B| / |A ∪ B| = f₁₁ / (f₀₁ + f₁₀ + f₁₁)</div>
+      <p>Where f₁₁ = both present, f₁₀ = only in A, f₀₁ = only in B. <strong>Use cases:</strong> Binary attributes, recommendation systems, bioinformatics.</p>
+
+      <h3>6. Simple Matching Coefficient (SMC)</h3>
+      <p>Includes both 0-0 matches (unlike Jaccard) — all agreements relative to all comparisons:</p>
+      <div class="formula">SMC = (f₁₁ + f₀₀) / (f₀₀ + f₀₁ + f₁₀ + f₁₁)</div>
+
+      <h3>7. Hamming Distance</h3>
+      <p>Number of positions where two equal-length strings differ. Used for categorical features and error-correcting codes.</p>
+
+      <h3>Choosing the Right Proximity Measure</h3>
+      <table>
+        <tr><th>Data Type</th><th>Recommended Measure</th></tr>
+        <tr><td>Continuous numerical</td><td>Euclidean, Minkowski, Manhattan</td></tr>
+        <tr><td>Text / high-dimensional vectors</td><td>Cosine Similarity</td></tr>
+        <tr><td>Binary attributes (asymmetric)</td><td>Jaccard Coefficient</td></tr>
+        <tr><td>Binary attributes (symmetric)</td><td>Simple Matching Coefficient</td></tr>
+        <tr><td>Categorical strings</td><td>Hamming Distance</td></tr>
+      </table>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">2. What is a Metric? Explain Minkowski Distance in detail.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>What is a Metric?</h3>
+      <div class="def-box">"A metric (or distance function) d: X × X → ℝ is a function that defines the distance between elements of a set X, satisfying four mathematical properties."</div>
+
+      <h3>Four Properties of a Metric</h3>
+      <ol>
+        <li><strong>Non-negativity:</strong> d(x,y) ≥ 0 for all x,y and d(x,y) = 0 iff x = y</li>
+        <li><strong>Symmetry:</strong> d(x,y) = d(y,x) — distance from A to B equals B to A</li>
+        <li><strong>Triangle Inequality:</strong> d(x,z) ≤ d(x,y) + d(y,z) — direct path ≤ indirect path</li>
+        <li><strong>Identity of Indiscernibles:</strong> d(x,y) = 0 only if x = y</li>
+      </ol>
+      <p>A function that satisfies all four is called a <strong>proper metric</strong>. Some measures (like cosine similarity) don't satisfy all properties and are called <em>pseudo-metrics</em>.</p>
+
+      <h3>Minkowski Distance</h3>
+      <div class="def-box">"The Minkowski Distance is a generalized distance metric in p-dimensional normed vector space that unifies Manhattan and Euclidean distances under a single formula."</div>
+      <div class="formula">d(x,y) = ( Σᵢ |xᵢ - yᵢ|ᵖ )^(1/p) &nbsp;&nbsp;where p ≥ 1</div>
+
+      <h3>Special Cases of Minkowski Distance</h3>
+      <table>
+        <tr><th>Value of p</th><th>Resulting Metric</th><th>Also Called</th></tr>
+        <tr><td>p = 1</td><td>Sum of absolute differences</td><td>Manhattan / Taxicab / City-block</td></tr>
+        <tr><td>p = 2</td><td>Square root of sum of squared differences</td><td>Euclidean Distance</td></tr>
+        <tr><td>p = 3</td><td>Cube root of sum of cubed differences</td><td>Cubic Minkowski</td></tr>
+        <tr><td>p → ∞</td><td>Maximum absolute difference</td><td>Chebyshev Distance</td></tr>
+      </table>
+
+      <h3>Worked Example</h3>
+      <p>Let A = (1, 2, 3) and B = (4, 6, 3):</p>
+      <ul>
+        <li><strong>Manhattan (p=1):</strong> |1-4| + |2-6| + |3-3| = 3 + 4 + 0 = <em>7</em></li>
+        <li><strong>Euclidean (p=2):</strong> √(9 + 16 + 0) = √25 = <em>5</em></li>
+        <li><strong>Chebyshev (p→∞):</strong> max(3, 4, 0) = <em>4</em></li>
+      </ul>
+
+      <h3>Properties of Minkowski Distance</h3>
+      <ul>
+        <li>Satisfies all metric axioms for p ≥ 1</li>
+        <li>As p increases, the distance is increasingly dominated by the largest coordinate difference</li>
+        <li>All three metrics (Manhattan, Euclidean, Chebyshev) produce different decision boundaries in KNN</li>
+        <li>Choice of p affects classifier behavior significantly in high dimensions</li>
+      </ul>
+
+      <h3>Limitation: Curse of Dimensionality</h3>
+      <p>As feature dimensions increase, all Minkowski distances tend to converge — making it hard to distinguish nearest from farthest neighbors. This is a key challenge for distance-based algorithms in high-dimensional spaces.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">3. Explain SMC (Simple Matching Coefficient) and Jaccard Coefficient with examples.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Binary Attributes and Similarity</h3>
+      <p>When data consists of <strong>binary attributes</strong> (0 or 1 / yes or no / present or absent), special similarity measures are used. A 2×2 contingency table summarizes the relationship between two binary vectors:</p>
+      <table>
+        <tr><th></th><th>Object B = 1</th><th>Object B = 0</th></tr>
+        <tr><td><strong>Object A = 1</strong></td><td>f₁₁ (both 1)</td><td>f₁₀ (A=1, B=0)</td></tr>
+        <tr><td><strong>Object A = 0</strong></td><td>f₀₁ (A=0, B=1)</td><td>f₀₀ (both 0)</td></tr>
+      </table>
+      <p>Total features: n = f₁₁ + f₁₀ + f₀₁ + f₀₀</p>
+
+      <h3>1. Simple Matching Coefficient (SMC)</h3>
+      <div class="def-box">"SMC is a similarity measure that counts both 1-1 matches AND 0-0 matches as agreements, treating all attributes (present or absent) equally."</div>
+      <div class="formula">SMC = (f₁₁ + f₀₀) / (f₁₁ + f₁₀ + f₀₁ + f₀₀)</div>
+      <p><strong>When to use SMC:</strong> For <em>symmetric binary attributes</em> — where both 0 and 1 are equally important (e.g., gender: male=0, female=1)</p>
+
+      <h3>Example for SMC:</h3>
+      <p>Two patients' test results (1=positive, 0=negative) for 8 tests:</p>
+      <ul>
+        <li>Patient A: [1, 0, 0, 1, 1, 0, 0, 1]</li>
+        <li>Patient B: [1, 1, 0, 0, 1, 0, 1, 0]</li>
+      </ul>
+      <p>f₁₁ = 2 (pos 1,5), f₀₀ = 2 (pos 3,6), f₁₀ = 2 (pos 4,8), f₀₁ = 2 (pos 2,7)</p>
+      <div class="formula">SMC = (2 + 2) / (2 + 2 + 2 + 2) = 4/8 = 0.5</div>
+
+      <h3>2. Jaccard Coefficient (JC)</h3>
+      <div class="def-box">"The Jaccard Coefficient (Jaccard Similarity) is a measure that focuses only on 1-1 matches, ignoring 0-0 co-absences — used for asymmetric binary attributes."</div>
+      <div class="formula">JC = f₁₁ / (f₁₁ + f₁₀ + f₀₁)</div>
+      <p><strong>When to use Jaccard:</strong> For <em>asymmetric binary attributes</em> — where presence (1) is meaningful but absence (0) is uninformative (e.g., disease presence/absence, rare gene expression)</p>
+
+      <h3>Example for Jaccard:</h3>
+      <p>Using the same data:</p>
+      <p>f₁₁ = 2, f₁₀ = 2, f₀₁ = 2 (0-0 matches are excluded!)</p>
+      <div class="formula">JC = 2 / (2 + 2 + 2) = 2/6 = 0.333</div>
+
+      <h3>Comparison: SMC vs Jaccard</h3>
+      <table>
+        <tr><th>Property</th><th>SMC</th><th>Jaccard</th></tr>
+        <tr><td>Counts 0-0 matches</td><td>Yes</td><td>No</td></tr>
+        <tr><td>Attribute type</td><td>Symmetric binary</td><td>Asymmetric binary</td></tr>
+        <tr><td>Always SMC ≥ JC?</td><td colspan="2">Yes (SMC ≥ JC always)</td></tr>
+        <tr><td>Typical use</td><td>Gender, true/false flags</td><td>Disease, presence-only data</td></tr>
+        <tr><td>Intuition</td><td>"Both agree"</td><td>"Both present and agree"</td></tr>
+      </table>
+
+      <h3>Jaccard Distance (Dissimilarity)</h3>
+      <div class="formula">d_Jaccard(A,B) = 1 - JC(A,B)</div>
+      <p>Used in document fingerprinting (MinHash), biological sequence analysis, and duplicate detection.</p>
+
+      <div class="note">📌 Key exam point: Always mention WHY Jaccard ignores 0-0 matches — in sparse data, two items sharing many absences doesn't mean they're similar (e.g., two patients both not having rare disease X are not necessarily similar).</div>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">4. Discuss in detail about K Nearest Neighbor (KNN) Classifier.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"K-Nearest Neighbor (KNN) is a non-parametric, instance-based lazy learning algorithm that classifies a new data point by majority vote among its K nearest neighbors in feature space."</div>
+
+      <h3>Core Intuition</h3>
+      <p>"Birds of a feather flock together" — similar data points tend to belong to the same class. KNN assumes that objects close in feature space are likely to share the same label.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:400px">
+          <!-- Grid background -->
+          <rect width="400" height="300" fill="#10182a" rx="6"/>
+          <!-- Axes -->
+          <line x1="40" y1="260" x2="380" y2="260" stroke="#2a3348" stroke-width="1"/>
+          <line x1="40" y1="260" x2="40" y2="20" stroke="#2a3348" stroke-width="1"/>
+          <text x="210" y="285" text-anchor="middle" fill="#94a3b8" font-size="11">Feature 1</text>
+          <text x="18" y="140" text-anchor="middle" fill="#94a3b8" font-size="11" transform="rotate(-90 18 140)">Feature 2</text>
+          <!-- Class A points (blue triangles) -->
+          <polygon points="80,200 72,218 88,218" fill="#4f9cf9" opacity="0.9"/>
+          <polygon points="120,170 112,188 128,188" fill="#4f9cf9" opacity="0.9"/>
+          <polygon points="100,140 92,158 108,158" fill="#4f9cf9" opacity="0.9"/>
+          <polygon points="60,120 52,138 68,138" fill="#4f9cf9" opacity="0.9"/>
+          <polygon points="150,210 142,228 158,228" fill="#4f9cf9" opacity="0.9"/>
+          <!-- Class B points (red circles) -->
+          <circle cx="280" cy="100" r="10" fill="#f97c4f" opacity="0.9"/>
+          <circle cx="320" cy="130" r="10" fill="#f97c4f" opacity="0.9"/>
+          <circle cx="300" cy="170" r="10" fill="#f97c4f" opacity="0.9"/>
+          <circle cx="340" cy="80" r="10" fill="#f97c4f" opacity="0.9"/>
+          <circle cx="260" cy="140" r="10" fill="#f97c4f" opacity="0.9"/>
+          <!-- Query point -->
+          <circle cx="200" cy="160" r="8" fill="#4ade80" stroke="white" stroke-width="2"/>
+          <text x="215" y="155" fill="#4ade80" font-size="10" font-weight="bold">? Query</text>
+          <!-- K=3 circle -->
+          <circle cx="200" cy="160" r="80" fill="none" stroke="#e8c97e" stroke-width="1.5" stroke-dasharray="5,3"/>
+          <text x="200" y="76" text-anchor="middle" fill="#e8c97e" font-size="10">K=3 radius</text>
+          <!-- Lines to K=3 neighbors -->
+          <line x1="200" y1="160" x2="150" y2="188" stroke="#4f9cf9" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="200" y1="160" x2="150" y2="218" stroke="#4f9cf9" stroke-width="1" stroke-dasharray="3"/>
+          <line x1="200" y1="160" x2="260" y2="140" stroke="#f97c4f" stroke-width="1" stroke-dasharray="3"/>
+          <!-- Legend -->
+          <polygon points="55,280 48,295 62,295" fill="#4f9cf9"/>
+          <text x="68" y="292" fill="#e2e8f0" font-size="10">Class A</text>
+          <circle cx="120" cy="287" r="7" fill="#f97c4f"/>
+          <text x="132" y="292" fill="#e2e8f0" font-size="10">Class B</text>
+          <circle cx="185" cy="287" r="7" fill="#4ade80"/>
+          <text x="197" y="292" fill="#e2e8f0" font-size="10">Query → Class A (2:1 vote)</text>
+        </svg>
+        <p class="caption">Fig 4: KNN Classification — K=3, Query point classified as Class A by majority vote (2 blue, 1 red)</p>
+      </div>
+
+      <h3>KNN Algorithm Steps</h3>
+      <ol>
+        <li><strong>Choose K</strong> — the number of nearest neighbors to consider</li>
+        <li><strong>Compute distance</strong> from query point to ALL training points (typically Euclidean)</li>
+        <li><strong>Sort</strong> training points by distance (ascending)</li>
+        <li><strong>Select top K</strong> nearest neighbors</li>
+        <li><strong>Majority vote</strong> — assign the most frequent class among K neighbors</li>
+        <li>For regression: take the <strong>mean/median</strong> of K neighbors' target values</li>
+      </ol>
+
+      <h3>Choosing K — Critical Decision</h3>
+      <table>
+        <tr><th>K Value</th><th>Effect</th><th>Risk</th></tr>
+        <tr><td>Small K (e.g., K=1)</td><td>Very sensitive, captures local patterns</td><td>Overfitting (high variance)</td></tr>
+        <tr><td>Large K (e.g., K=N)</td><td>Smooth decision boundary</td><td>Underfitting (high bias)</td></tr>
+        <tr><td>Optimal K</td><td>Balance — found via cross-validation</td><td>Use odd K for binary classification</td></tr>
+      </table>
+
+      <h3>Weighted KNN</h3>
+      <p>Instead of equal votes, neighbors vote with weight proportional to inverse distance: w = 1/d — closer neighbors have more influence.</p>
+
+      <h3>Distance Metrics Used</h3>
+      <ul>
+        <li>Continuous features: Euclidean or Minkowski</li>
+        <li>Categorical features: Hamming distance</li>
+        <li>Text features: Cosine similarity</li>
+      </ul>
+
+      <h3>Advantages</h3>
+      <ul>
+        <li>Simple to understand and implement; no training phase</li>
+        <li>Naturally handles multi-class problems</li>
+        <li>Adapts easily to new training data (lazy learning)</li>
+        <li>No assumption about data distribution (non-parametric)</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li><strong>High computational cost at inference:</strong> O(n × d) per query — slow for large datasets</li>
+        <li><strong>Memory intensive:</strong> Stores entire training set</li>
+        <li><strong>Sensitive to irrelevant features</strong> and scale — requires normalization</li>
+        <li><strong>Curse of dimensionality:</strong> Performance degrades in high dimensions</li>
+        <li>Requires K to be specified manually</li>
+      </ul>
+
+      <h3>Preprocessing Requirement</h3>
+      <div class="note">📌 Always normalize features before applying KNN! Without normalization, features with large ranges (e.g., salary in lakhs) will dominate over features with small ranges (e.g., age in years).</div>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">5. Explain the Radius Distance Nearest Neighbor Algorithm.</span>
+      <span class="marks">10 Marks</span>
+      <span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Radius Nearest Neighbor (RNN) is a variant of KNN that classifies a query point based on ALL training points within a fixed radius r, rather than a fixed number K of neighbors."</div>
+
+      <h3>Motivation — Why RNN Over KNN?</h3>
+      <p>In KNN, using K=5 means exactly 5 neighbors vote regardless of their distance. In dense regions this might be too few; in sparse regions these 5 might be far away and unreliable. RNN solves this by using a <strong>spatial threshold</strong> instead of a count.</p>
+
+      <h3>Algorithm Steps</h3>
+      <ol>
+        <li><strong>Define radius r</strong> — a threshold distance (hyperparameter)</li>
+        <li>For a query point q, compute distance d(q, xᵢ) for all training points xᵢ</li>
+        <li>Collect all points where d(q, xᵢ) ≤ r → these form the <strong>neighborhood N(q,r)</strong></li>
+        <li>If |N(q,r)| = 0 (no points within radius), apply a default rule (e.g., classify as majority class, or use KNN as fallback)</li>
+        <li>Otherwise: <strong>majority vote</strong> among N(q,r) for classification, or average for regression</li>
+      </ol>
+
+      <h3>Mathematical Formulation</h3>
+      <div class="formula">N(q, r) = { xᵢ ∈ Training Set : d(q, xᵢ) ≤ r }</div>
+      <div class="formula">ŷ = argmax_c [ Σ_{xᵢ ∈ N(q,r)} 𝟙(yᵢ = c) ]</div>
+
+      <h3>Comparison: KNN vs Radius NN</h3>
+      <table>
+        <tr><th>Property</th><th>KNN</th><th>Radius NN</th></tr>
+        <tr><td>Hyperparameter</td><td>K (number of neighbors)</td><td>r (radius)</td></tr>
+        <tr><td>Neighborhood size</td><td>Always exactly K</td><td>Variable — depends on density</td></tr>
+        <tr><td>Dense regions</td><td>May miss nearby points</td><td>Includes all close points</td></tr>
+        <tr><td>Sparse regions</td><td>May include distant points</td><td>May have 0 neighbors</td></tr>
+        <tr><td>Edge case handling</td><td>Always has K votes</td><td>May need fallback rule</td></tr>
+        <tr><td>Complexity</td><td>Fixed per query</td><td>Variable per query</td></tr>
+      </table>
+
+      <h3>Advantages</h3>
+      <ul>
+        <li>Adaptive to data density — naturally considers more neighbors in dense areas</li>
+        <li>More meaningful in non-uniform distributions</li>
+        <li>Ignores irrelevant distant points that KNN might include</li>
+        <li>Better in applications with clusters of varying density</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Choosing r is difficult — depends heavily on data scale and distribution</li>
+        <li>Zero-neighbor problem in sparse regions requires special handling</li>
+        <li>Computationally same as KNN — O(n×d) per query without spatial indexing</li>
+        <li>Sensitive to feature scaling — r has different meanings in different dimensions</li>
+      </ul>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>Anomaly detection (points with zero neighbors are anomalies)</li>
+        <li>Spatial data analysis (GPS coordinates, geographic information systems)</li>
+        <li>Biology (cells within a physical distance threshold affect each other)</li>
+        <li>Recommendation systems (similar users within a similarity threshold)</li>
+      </ul>
+
+      <div class="note">📌 RNN is the conceptual foundation for DBSCAN clustering — DBSCAN defines core points as those having at least MinPts samples within radius ε (eps), which is exactly the RNN concept applied to clustering.</div>
+    </div></div>
+  </div>
+</div>
+
+<!-- ==================== UNIT 3 ==================== -->
+<div id="u3" class="unit">
+  <div class="section-label short">◈ Short Answer Questions — 2 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">a) Define Root Node and Leaf Node in a Decision Tree</span>
+      <span class="marks short-m">2 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>A <strong>Root Node</strong> is the topmost node of a decision tree — it represents the entire dataset and makes the first split based on the feature with the highest information gain (or lowest impurity), directing all data through the tree.
+      A <strong>Leaf Node</strong> (Terminal Node) is any node that has no children — it represents the final decision/class label assigned to all data points that reach that node through the splitting path.
+      The Root Node is unique (one per tree), while Leaf Nodes can be many and collectively define the class boundaries of the model.
+      The depth from Root to Leaf determines the complexity of the decision rule applied to reach that classification.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">b) What are the three primary impurity measures in a Decision Tree?</span>
+      <span class="marks short-m">2 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>The three primary impurity measures used to decide the best attribute to split on are:
+      <strong>1. Entropy (Information Gain):</strong> H(S) = -Σ pᵢ log₂(pᵢ) — measures disorder; used in ID3 and C4.5 algorithms. IG = Parent entropy - Weighted child entropy.
+      <strong>2. Gini Impurity:</strong> Gini(S) = 1 - Σ pᵢ² — measures probability of misclassification; used in CART algorithm. Range: 0 (pure) to 0.5 (equal split for binary).
+      <strong>3. Classification Error:</strong> Error = 1 - max(pᵢ) — simplest measure, least sensitive to changes in node probability; rarely used in practice due to insensitivity.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">c) Why is Naive Bayes Classifier (NBC) described as "naive"?</span>
+      <span class="marks short-m">2 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>The Naive Bayes Classifier is called "naive" because it makes a <strong>strong and simplifying assumption</strong> that all features are <em>conditionally independent of each other</em> given the class label — an assumption that is almost never true in real data.
+      This means it assumes knowing one feature value gives zero additional information about another feature's value, which is rarely realistic (e.g., "weather = rainy" and "humidity = high" are clearly related).
+      Despite this naive assumption, NBC performs surprisingly well in practice, especially in text classification and spam detection, because even with this wrong assumption the class ranking is often correct.
+      The word "naive" reflects unrealistic (but computationally convenient) independence — not that the algorithm itself is unsophisticated.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">d) What is the main difference between Random Forest for classification vs regression?</span>
+      <span class="marks short-m">2 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p>In <strong>Random Forest Classification</strong>, each tree in the ensemble predicts a discrete class label, and the final prediction is determined by <em>majority voting</em> — the class predicted by the most trees wins.
+      In <strong>Random Forest Regression</strong>, each tree predicts a continuous numerical value, and the final prediction is the <em>average (mean)</em> of all individual tree predictions.
+      The splitting criterion also differs: classification trees use Gini impurity or entropy, while regression trees minimize Mean Squared Error (MSE) or Mean Absolute Error at each split.
+      Both variants use bootstrap sampling and random feature subsets, but the aggregation mechanism differs fundamentally — voting vs averaging.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">e) Briefly define Bias and Variance in supervised learning.</span>
+      <span class="marks short-m">2 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Bias</strong> is the error due to overly simplistic assumptions in the model — a high-bias model underfits the data, missing relevant relationships between features and targets (e.g., fitting a straight line to nonlinear data). It represents the difference between the expected prediction and the true value.
+      <strong>Variance</strong> is the error due to a model being too sensitive to fluctuations in the training data — a high-variance model overfits, learning noise as signal and performing poorly on new data (e.g., a deep decision tree that memorizes training examples).
+      Total Error = Bias² + Variance + Irreducible Noise — increasing model complexity reduces bias but increases variance.
+      The ideal model minimizes both: this trade-off is called the <strong>Bias-Variance Dilemma</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="section-label long">◈ Long Answer Questions — 10 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">1. Explain the step-by-step process of building a Decision Tree using Information Gain.</span>
+      <span class="marks">10 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"A Decision Tree is a supervised learning model that recursively partitions the feature space based on the attribute that maximizes information gain, creating a tree of if-then-else rules."</div>
+
+      <h3>Key Concepts</h3>
+      <p><strong>Entropy:</strong> Measures the impurity/disorder in a dataset. For a set S with classes c₁,...,cₖ:</p>
+      <div class="formula">H(S) = -Σᵢ p(cᵢ) × log₂ p(cᵢ)</div>
+      <p>H=0 → perfectly pure node; H=1 → maximum uncertainty (50-50 split for binary)</p>
+      <p><strong>Information Gain (IG):</strong> Reduction in entropy achieved by splitting on attribute A:</p>
+      <div class="formula">IG(S, A) = H(S) - Σᵥ [|Sᵥ|/|S|] × H(Sᵥ)</div>
+      <p>where Sᵥ = subset of S where attribute A takes value v</p>
+
+      <h3>Step-by-Step Algorithm (ID3)</h3>
+      <ol>
+        <li><strong>Calculate entropy</strong> of the current node (root = entire dataset)</li>
+        <li><strong>For each attribute,</strong> calculate the information gain if we split on that attribute</li>
+        <li><strong>Select the attribute</strong> with the highest IG → split on this attribute</li>
+        <li><strong>Create branches</strong> for each unique value of the selected attribute</li>
+        <li><strong>Recurse:</strong> Apply steps 1–4 to each branch's subset</li>
+        <li><strong>Stop when:</strong> All instances in a node have the same class (H=0), or no attributes remain, or pre-defined depth is reached</li>
+      </ol>
+
+      <h3>Worked Example</h3>
+      <p>Dataset: 14 instances, Play Tennis (Yes/No). Target: 9 Yes, 5 No</p>
+      <div class="formula">H(root) = -(9/14)log₂(9/14) - (5/14)log₂(5/14) = 0.940 bits</div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <!-- Root -->
+          <rect x="180" y="10" width="140" height="50" rx="8" fill="#1a2d4a" stroke="#e8c97e" stroke-width="2"/>
+          <text x="250" y="32" text-anchor="middle" fill="#e8c97e" font-size="11" font-weight="bold">Outlook?</text>
+          <text x="250" y="50" text-anchor="middle" fill="#94a3b8" font-size="10">[Root Node]</text>
+          <!-- Left branch Sunny -->
+          <line x1="200" y1="60" x2="100" y2="120" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="140" y="103" fill="#4f9cf9" font-size="9">Sunny</text>
+          <rect x="30" y="120" width="140" height="45" rx="6" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="100" y="140" text-anchor="middle" fill="#4ade80" font-size="10" font-weight="bold">Humidity?</text>
+          <text x="100" y="156" text-anchor="middle" fill="#94a3b8" font-size="9">[Internal Node]</text>
+          <!-- Left-Left (High humidity → No) -->
+          <line x1="70" y1="165" x2="50" y2="215" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="37" y="206" fill="#f97c4f" font-size="9">High</text>
+          <rect x="10" y="215" width="70" height="40" rx="6" fill="#2a1a2e" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="45" y="232" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">NO</text>
+          <text x="45" y="247" text-anchor="middle" fill="#94a3b8" font-size="9">[Leaf]</text>
+          <!-- Left-Right (Normal humidity → Yes) -->
+          <line x1="130" y1="165" x2="150" y2="215" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="148" y="206" fill="#4ade80" font-size="9">Normal</text>
+          <rect x="110" y="215" width="70" height="40" rx="6" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="145" y="232" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="bold">YES</text>
+          <text x="145" y="247" text-anchor="middle" fill="#94a3b8" font-size="9">[Leaf]</text>
+          <!-- Middle branch Overcast → Yes -->
+          <line x1="250" y1="60" x2="250" y2="120" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="255" y="97" fill="#4ade80" font-size="9">Overcast</text>
+          <rect x="195" y="120" width="110" height="40" rx="6" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="250" y="138" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="bold">YES</text>
+          <text x="250" y="152" text-anchor="middle" fill="#94a3b8" font-size="9">[Leaf]</text>
+          <!-- Right branch Rain -->
+          <line x1="300" y1="60" x2="400" y2="120" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="360" y="103" fill="#4f9cf9" font-size="9">Rain</text>
+          <rect x="330" y="120" width="140" height="45" rx="6" fill="#1a2a2a" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="400" y="140" text-anchor="middle" fill="#e8c97e" font-size="10" font-weight="bold">Wind?</text>
+          <text x="400" y="156" text-anchor="middle" fill="#94a3b8" font-size="9">[Internal Node]</text>
+          <!-- Right-Left Strong → No -->
+          <line x1="370" y1="165" x2="350" y2="215" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="338" y="207" fill="#f97c4f" font-size="9">Strong</text>
+          <rect x="310" y="215" width="70" height="40" rx="6" fill="#2a1a2e" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="345" y="232" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">NO</text>
+          <text x="345" y="247" text-anchor="middle" fill="#94a3b8" font-size="9">[Leaf]</text>
+          <!-- Right-Right Weak → Yes -->
+          <line x1="430" y1="165" x2="440" y2="215" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="440" y="207" fill="#4ade80" font-size="9">Weak</text>
+          <rect x="405" y="215" width="70" height="40" rx="6" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="440" y="232" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="bold">YES</text>
+          <text x="440" y="247" text-anchor="middle" fill="#94a3b8" font-size="9">[Leaf]</text>
+        </svg>
+        <p class="caption">Fig 5: Play Tennis Decision Tree (ID3 Algorithm using Information Gain)</p>
+      </div>
+
+      <h3>Pruning — Preventing Overfitting</h3>
+      <ul>
+        <li><strong>Pre-pruning (Early Stopping):</strong> Stop splitting when IG falls below a threshold, or max depth is reached</li>
+        <li><strong>Post-pruning:</strong> Grow full tree, then remove branches that don't improve validation accuracy (reduced error pruning)</li>
+      </ul>
+
+      <h3>Advantages of Decision Trees</h3>
+      <ul>
+        <li>Highly interpretable — white-box model, easy to visualize</li>
+        <li>No feature scaling required</li>
+        <li>Handles both numerical and categorical features</li>
+        <li>Implicitly performs feature selection</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Prone to overfitting with deep trees (solved by pruning/Random Forest)</li>
+        <li>Unstable — small changes in data can drastically change the tree</li>
+        <li>Biased toward features with more unique values (ID3 limitation)</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">2. Describe the Bias-Variance Trade-off and how model complexity affects total prediction error.</span>
+      <span class="marks">10 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Fundamental Error Decomposition</h3>
+      <p>The total expected prediction error for a model at any point x can be decomposed mathematically as:</p>
+      <div class="formula">E[(y - ŷ)²] = Bias²(ŷ) + Variance(ŷ) + σ² (Irreducible Noise)</div>
+
+      <h3>1. Bias</h3>
+      <div class="def-box">"Bias is the systematic error introduced by incorrect assumptions in the learning algorithm — it measures how much the average prediction over many datasets deviates from the true value."</div>
+      <ul>
+        <li><strong>High Bias → Underfitting:</strong> Model is too simple, cannot capture the underlying pattern</li>
+        <li>Examples: Linear regression on nonlinear data, shallow decision tree</li>
+        <li>Symptom: Poor performance on BOTH training and test data</li>
+        <li>Fix: Increase model complexity, add features, reduce regularization</li>
+      </ul>
+
+      <h3>2. Variance</h3>
+      <div class="def-box">"Variance is the error from the model's sensitivity to small fluctuations in the training data — a high-variance model has learned the noise rather than the signal."</div>
+      <ul>
+        <li><strong>High Variance → Overfitting:</strong> Model is too complex, memorizes training noise</li>
+        <li>Examples: Deep decision tree, high-degree polynomial, KNN with K=1</li>
+        <li>Symptom: Excellent training accuracy but poor test accuracy</li>
+        <li>Fix: Reduce model complexity, add regularization, get more data, use ensemble methods</li>
+      </ul>
+
+      <h3>3. Irreducible Error (σ²)</h3>
+      <p>The noise inherent in the data itself — measurement errors, missing variables. Cannot be reduced by any model. Sets a theoretical minimum error floor.</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 280" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <rect width="500" height="280" fill="#10182a" rx="6"/>
+          <!-- Axes -->
+          <line x1="60" y1="230" x2="460" y2="230" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#ax)"/>
+          <line x1="60" y1="230" x2="60" y2="20" stroke="#4f9cf9" stroke-width="1.5" marker-end="url(#ay)"/>
+          <text x="460" y="250" text-anchor="middle" fill="#e2e8f0" font-size="12">Model Complexity →</text>
+          <text x="22" y="130" text-anchor="middle" fill="#e2e8f0" font-size="12" transform="rotate(-90 22 130)">Error →</text>
+          <defs>
+            <marker id="ax" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f9cf9"/></marker>
+            <marker id="ay" markerWidth="8" markerHeight="6" refX="2" refY="3" orient="auto"><polygon points="8 0, 8 6, 0 3" fill="#4f9cf9"/></marker>
+          </defs>
+          <!-- Bias curve (decreasing) -->
+          <path d="M 80 40 Q 150 60 200 100 Q 280 160 440 200" stroke="#f97c4f" stroke-width="2.5" fill="none"/>
+          <text x="88" y="36" fill="#f97c4f" font-size="11" font-weight="bold">Bias²</text>
+          <!-- Variance curve (increasing) -->
+          <path d="M 80 210 Q 150 200 200 180 Q 300 140 440 50" stroke="#a78bfa" stroke-width="2.5" fill="none"/>
+          <text x="420" y="46" fill="#a78bfa" font-size="11" font-weight="bold">Variance</text>
+          <!-- Total error curve (U-shaped) -->
+          <path d="M 80 130 Q 140 100 200 95 Q 280 95 440 130" stroke="#4ade80" stroke-width="2.5" fill="none"/>
+          <text x="160" y="83" fill="#4ade80" font-size="11" font-weight="bold">Total Error</text>
+          <!-- Optimal point -->
+          <circle cx="205" cy="93" r="7" fill="#e8c97e" stroke="white" stroke-width="1.5"/>
+          <line x1="205" y1="93" x2="205" y2="230" stroke="#e8c97e" stroke-width="1" stroke-dasharray="4"/>
+          <text x="195" y="255" fill="#e8c97e" font-size="10">Optimal</text>
+          <!-- Irreducible noise line -->
+          <line x1="60" y1="210" x2="440" y2="210" stroke="#4f9cf9" stroke-width="1" stroke-dasharray="6,3" opacity="0.4"/>
+          <text x="320" y="207" fill="#4f9cf9" font-size="9" opacity="0.7">Irreducible Noise</text>
+          <!-- Zones -->
+          <text x="110" y="265" fill="#f97c4f" font-size="10">← Underfitting</text>
+          <text x="300" y="265" fill="#a78bfa" font-size="10">Overfitting →</text>
+        </svg>
+        <p class="caption">Fig 6: Bias-Variance Trade-off — Total error is U-shaped; optimal complexity minimizes both</p>
+      </div>
+
+      <h3>The Trade-off</h3>
+      <p>As model complexity increases:</p>
+      <ul>
+        <li>Bias <strong>decreases</strong> (model becomes more flexible, captures more patterns)</li>
+        <li>Variance <strong>increases</strong> (model becomes more sensitive to training data specifics)</li>
+        <li>Total error is <strong>U-shaped</strong> — minimum at the optimal complexity point</li>
+      </ul>
+
+      <h3>Techniques to Manage the Trade-off</h3>
+      <table>
+        <tr><th>Problem</th><th>Solution</th></tr>
+        <tr><td>High Bias (Underfitting)</td><td>More complex model, more features, less regularization</td></tr>
+        <tr><td>High Variance (Overfitting)</td><td>Regularization (L1/L2), pruning, more training data, dropout, ensemble methods</td></tr>
+        <tr><td>Both</td><td>Cross-validation to find optimal hyperparameters</td></tr>
+      </table>
+
+      <h3>Effect of Training Data Size</h3>
+      <p>Increasing training data primarily <strong>reduces variance</strong> without much effect on bias. This is why deep learning works well with massive datasets — high complexity (low bias) + huge data (low variance) = good generalization.</p>
+
+      <h3>Ensemble Methods — Best of Both Worlds</h3>
+      <ul>
+        <li><strong>Bagging (Random Forest):</strong> Reduces variance by averaging many high-variance trees</li>
+        <li><strong>Boosting (AdaBoost, XGBoost):</strong> Reduces bias by iteratively correcting weak learners' errors</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">3. Discuss Random Forest algorithm and its advantages over a single Decision Tree.</span>
+      <span class="marks">10 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Random Forest is an ensemble learning method that constructs a multitude of decision trees during training and outputs the class that is the mode (for classification) or mean (for regression) of the individual trees' outputs."</div>
+      <p>Proposed by Leo Breiman in 2001. It combines two key ideas: <strong>Bootstrap Aggregating (Bagging)</strong> and <strong>Random Feature Selection</strong>.</p>
+
+      <h3>Algorithm Steps</h3>
+      <ol>
+        <li><strong>Bootstrap Sampling:</strong> Create B random subsets of training data (with replacement) — each subset is roughly 63.2% of original data</li>
+        <li><strong>Build B Decision Trees:</strong> Train one tree per bootstrap sample</li>
+        <li><strong>Random Feature Selection:</strong> At each split, only consider a <em>random subset of m features</em> (m ≈ √p for classification, p/3 for regression, where p = total features)</li>
+        <li><strong>Grow trees fully</strong> (no pruning) — each tree has low bias but high variance individually</li>
+        <li><strong>Aggregate predictions:</strong>
+          <ul>
+            <li>Classification: Majority vote across all B trees</li>
+            <li>Regression: Average of all B trees' predictions</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 220" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:550px">
+          <!-- Training data -->
+          <rect x="220" y="5" width="120" height="35" rx="5" fill="#1a2d4a" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="280" y="27" text-anchor="middle" fill="#4f9cf9" font-size="11">Training Data</text>
+          <!-- Bootstrap samples -->
+          <line x1="230" y1="40" x2="100" y2="75" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="280" y1="40" x2="280" y2="75" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="330" y1="40" x2="460" y2="75" stroke="#e8c97e" stroke-width="1.5"/>
+          <!-- Bootstrap sample boxes -->
+          <rect x="30" y="75" width="130" height="30" rx="5" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="95" y="95" text-anchor="middle" fill="#4ade80" font-size="10">Bootstrap Sample 1</text>
+          <rect x="215" y="75" width="130" height="30" rx="5" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="280" y="95" text-anchor="middle" fill="#4ade80" font-size="10">Bootstrap Sample 2</text>
+          <rect x="400" y="75" width="130" height="30" rx="5" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="465" y="95" text-anchor="middle" fill="#4ade80" font-size="10">Bootstrap Sample B</text>
+          <!-- Trees -->
+          <line x1="95" y1="105" x2="95" y2="135" stroke="#e8c97e" stroke-width="1.5"/>
+          <rect x="50" y="135" width="90" height="35" rx="5" fill="#2a1f10" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="95" y="157" text-anchor="middle" fill="#f97c4f" font-size="11">Tree 1</text>
+          <line x1="280" y1="105" x2="280" y2="135" stroke="#e8c97e" stroke-width="1.5"/>
+          <rect x="235" y="135" width="90" height="35" rx="5" fill="#2a1f10" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="280" y="157" text-anchor="middle" fill="#f97c4f" font-size="11">Tree 2</text>
+          <text x="365" y="155" text-anchor="middle" fill="#94a3b8" font-size="20">···</text>
+          <line x1="465" y1="105" x2="465" y2="135" stroke="#e8c97e" stroke-width="1.5"/>
+          <rect x="420" y="135" width="90" height="35" rx="5" fill="#2a1f10" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="465" y="157" text-anchor="middle" fill="#f97c4f" font-size="11">Tree B</text>
+          <!-- Aggregation -->
+          <line x1="95" y1="170" x2="230" y2="200" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="280" y1="170" x2="280" y2="200" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="465" y1="170" x2="330" y2="200" stroke="#e8c97e" stroke-width="1.5"/>
+          <rect x="185" y="200" width="190" height="35" rx="5" fill="#1a2540" stroke="#e8c97e" stroke-width="2"/>
+          <text x="280" y="222" text-anchor="middle" fill="#e8c97e" font-size="11" font-weight="bold">Majority Vote / Average</text>
+        </svg>
+        <p class="caption">Fig 7: Random Forest — Bootstrap Aggregating (Bagging) + Random Feature Selection</p>
+      </div>
+
+      <h3>Out-of-Bag (OOB) Error</h3>
+      <p>Since each tree is trained on ~63% of data, the remaining ~37% (out-of-bag samples) can be used to evaluate that tree's performance — giving a free internal cross-validation estimate without holding out a separate validation set.</p>
+
+      <h3>Feature Importance</h3>
+      <p>Random Forest naturally provides <strong>feature importance scores</strong> — by measuring the total decrease in node impurity (e.g., Gini) weighted by the probability of reaching each node, averaged over all trees.</p>
+
+      <h3>Advantages Over a Single Decision Tree</h3>
+      <table>
+        <tr><th>Property</th><th>Single Decision Tree</th><th>Random Forest</th></tr>
+        <tr><td>Overfitting</td><td>High (deep trees)</td><td>Low (averaging reduces variance)</td></tr>
+        <tr><td>Stability</td><td>Unstable (small data changes = big tree changes)</td><td>Stable (ensemble is robust)</td></tr>
+        <tr><td>Accuracy</td><td>Moderate</td><td>Typically much higher</td></tr>
+        <tr><td>Interpretability</td><td>Fully interpretable</td><td>Black box (less interpretable)</td></tr>
+        <tr><td>Training time</td><td>Fast</td><td>Slower (B trees)</td></tr>
+        <tr><td>Feature selection</td><td>One pass</td><td>Built-in importance scores</td></tr>
+      </table>
+
+      <h3>Hyperparameters</h3>
+      <ul>
+        <li><strong>n_estimators (B):</strong> Number of trees — more is better but slower</li>
+        <li><strong>max_features (m):</strong> Number of features at each split — √p for classification</li>
+        <li><strong>max_depth:</strong> Maximum depth of individual trees</li>
+        <li><strong>min_samples_split:</strong> Minimum samples needed to split a node</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">4. Explain the Bayes Classifier — Bayes' Rule components and why it is considered "optimal".</span>
+      <span class="marks">10 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>Bayes' Theorem</h3>
+      <p>The foundation of Bayesian classification is <strong>Bayes' Rule</strong>, which updates the probability of a hypothesis given new evidence:</p>
+      <div class="formula">P(C | X) = [ P(X | C) × P(C) ] / P(X)</div>
+
+      <h3>Components of Bayes' Rule</h3>
+      <table>
+        <tr><th>Term</th><th>Name</th><th>Meaning in Classification</th></tr>
+        <tr><td>P(C | X)</td><td>Posterior Probability</td><td>Probability of class C given the observed data X — what we want to compute</td></tr>
+        <tr><td>P(X | C)</td><td>Likelihood</td><td>Probability of observing data X if the true class is C</td></tr>
+        <tr><td>P(C)</td><td>Prior Probability</td><td>Prior belief about class C before seeing any data — class frequency in training</td></tr>
+        <tr><td>P(X)</td><td>Evidence</td><td>Normalizing constant — probability of observing X regardless of class</td></tr>
+      </table>
+
+      <h3>Bayes Optimal Classifier</h3>
+      <div class="def-box">"The Bayes Classifier assigns a new instance to the class with the highest posterior probability. It is theoretically optimal — no other classifier can have a lower error rate given the true probability distributions."</div>
+      <div class="formula">ŷ = argmax_C P(C | X) = argmax_C [ P(X | C) × P(C) ]</div>
+      <p>(P(X) is dropped as it's constant for all classes)</p>
+
+      <h3>Why is it "Optimal"?</h3>
+      <p>The Bayes Classifier achieves the minimum possible error rate (Bayes Error Rate) — this is the theoretical lower bound of error that no classifier can beat, assuming we know the true probability distributions P(X|C) and P(C). It is provably optimal under the assumption that these distributions are known exactly.</p>
+
+      <h3>Naive Bayes Classifier (NBC)</h3>
+      <p>In practice, P(X|C) for high-dimensional data is impossible to estimate directly. NBC simplifies by assuming <strong>conditional independence</strong> of all features given the class:</p>
+      <div class="formula">P(X | C) = P(x₁|C) × P(x₂|C) × ... × P(xₙ|C) = Πᵢ P(xᵢ|C)</div>
+      <div class="formula">NBC: ŷ = argmax_C [ P(C) × Πᵢ P(xᵢ | C) ]</div>
+
+      <h3>Parameter Estimation</h3>
+      <ul>
+        <li><strong>P(C):</strong> Count of instances in class C / total instances</li>
+        <li><strong>Categorical features P(xᵢ|C):</strong> Count(xᵢ in class C) / Count(class C)</li>
+        <li><strong>Continuous features P(xᵢ|C):</strong> Modeled as Gaussian distribution — use mean and variance estimated from training data</li>
+      </ul>
+
+      <h3>Laplace Smoothing</h3>
+      <p>Problem: If a feature value never occurs in training for a class, P(xᵢ|C) = 0, making the entire product zero. Solution: Add 1 to all counts:</p>
+      <div class="formula">P(xᵢ|C) = (Count(xᵢ, C) + 1) / (Count(C) + k)</div>
+      <p>where k = number of distinct values of feature i</p>
+
+      <h3>Applications</h3>
+      <ul>
+        <li>Email spam detection (text classification)</li>
+        <li>Medical diagnosis (disease prediction from symptoms)</li>
+        <li>Sentiment analysis, document categorization</li>
+        <li>Real-time prediction due to fast computation</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)">
+      <span class="q-text">5. Compare the different schemes for estimating probability structure in Bayesian classification.</span>
+      <span class="marks">10 Marks</span><span class="chevron">▼</span>
+    </div>
+    <div class="qa-a"><div class="answer">
+      <h3>The Core Challenge</h3>
+      <p>In Bayesian classification, we need to estimate P(X|C) — the likelihood of observing feature vector X given class C. The estimation method depends on feature types and available data.</p>
+
+      <h3>Scheme 1: Maximum Likelihood Estimation (MLE)</h3>
+      <div class="def-box">"MLE estimates model parameters (θ) that maximize the probability of observing the training data: θ* = argmax P(data | θ)"</div>
+      <ul>
+        <li>For categorical features: P(xᵢ = v | C) = Count(xᵢ=v, C) / Count(C)</li>
+        <li>For continuous features (Gaussian assumption): μ = mean of xᵢ in class C; σ² = variance of xᵢ in class C</li>
+        <li><strong>Advantage:</strong> Simple, computationally efficient, converges to true values with enough data</li>
+        <li><strong>Disadvantage:</strong> Overfits with small data; zero-probability problem for unseen values</li>
+      </ul>
+
+      <h3>Scheme 2: Maximum A Posteriori (MAP) Estimation</h3>
+      <div class="def-box">"MAP incorporates prior knowledge about parameters: θ* = argmax P(θ | data) = argmax [P(data | θ) × P(θ)]"</div>
+      <ul>
+        <li>Equivalent to MLE with regularization — prior acts as a regularizer</li>
+        <li><strong>Laplace Smoothing</strong> is MAP estimation with a Dirichlet prior: adds pseudo-counts to avoid zero probabilities</li>
+        <li><strong>Advantage:</strong> Avoids overfitting; handles zero-count problem naturally</li>
+        <li><strong>Disadvantage:</strong> Requires choosing an appropriate prior distribution</li>
+      </ul>
+
+      <h3>Scheme 3: Gaussian (Normal) Distribution Model</h3>
+      <div class="def-box">"Assumes continuous features follow a Gaussian distribution within each class. Parameters μ and σ² are estimated from training data."</div>
+      <div class="formula">P(xᵢ | C) = (1/√(2πσ²)) × exp(-(xᵢ - μ)² / (2σ²))</div>
+      <ul>
+        <li>Used in Gaussian Naive Bayes for continuous features</li>
+        <li><strong>Advantage:</strong> Elegant, works well when features are approximately normally distributed</li>
+        <li><strong>Disadvantage:</strong> Poor fit for multimodal or heavily skewed distributions</li>
+      </ul>
+
+      <h3>Scheme 4: Kernel Density Estimation (KDE) — Non-Parametric</h3>
+      <div class="def-box">"KDE estimates P(xᵢ|C) non-parametrically by placing a kernel (smooth bump) at each training point and summing, avoiding any distributional assumptions."</div>
+      <div class="formula">P(x | C) = (1/nh) Σᵢ K((x - xᵢ)/h)</div>
+      <p>where K is the kernel function (e.g., Gaussian), h is bandwidth, n is number of training points</p>
+      <ul>
+        <li><strong>Advantage:</strong> Very flexible — can model any distribution shape</li>
+        <li><strong>Disadvantage:</strong> High memory (stores all training points); slow inference; bandwidth h must be tuned</li>
+      </ul>
+
+      <h3>Scheme 5: Histogram / Multinomial Model</h3>
+      <p>Features are discretized into bins, and the histogram of bin frequencies is used as the probability estimate. Used in Multinomial Naive Bayes, common in text classification (word counts).</p>
+
+      <h3>Comparison Table</h3>
+      <table>
+        <tr><th>Scheme</th><th>Feature Type</th><th>Assumption</th><th>Best For</th></tr>
+        <tr><td>MLE (Frequency)</td><td>Categorical</td><td>Multinomial</td><td>Text, discrete features</td></tr>
+        <tr><td>MAP / Laplace</td><td>Categorical</td><td>Dirichlet prior</td><td>Small data, sparse features</td></tr>
+        <tr><td>Gaussian MLE</td><td>Continuous</td><td>Normal distribution</td><td>Approximately normal data</td></tr>
+        <tr><td>KDE</td><td>Continuous</td><td>None (non-parametric)</td><td>Unknown distributions</td></tr>
+        <tr><td>Histogram</td><td>Discretized</td><td>Uniform within bins</td><td>Quick approximation</td></tr>
+      </table>
+
+      <h3>Bernoulli vs Multinomial Naive Bayes</h3>
+      <ul>
+        <li><strong>Bernoulli NB:</strong> Each feature is binary (word present/absent) — models presence/absence</li>
+        <li><strong>Multinomial NB:</strong> Features are counts (word frequency) — models how many times each word appears</li>
+        <li>Multinomial NB generally performs better for text classification tasks</li>
+      </ul>
+    </div></div>
+  </div>
+</div>
+
+<!-- ==================== UNIT 4 ==================== -->
+<div id="u4" class="unit">
+  <div class="section-label short">◈ Short Answer Questions — 2 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">1. Three primary assumptions required for LDA to perform effectively</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>Linear Discriminant Analysis requires three key assumptions to perform well:
+      <strong>1. Multivariate Normality:</strong> Each class's features follow a multivariate Gaussian (normal) distribution — LDA uses the class means and covariance to define class distributions.
+      <strong>2. Equal Covariance Matrices (Homoscedasticity):</strong> All classes share the same covariance matrix Σ — this is what makes the discriminant boundary linear; if violated, use Quadratic Discriminant Analysis (QDA).
+      <strong>3. Feature Independence (no perfect multicollinearity):</strong> Features should not be perfectly correlated with each other, otherwise Σ becomes singular and non-invertible, making LDA computationally infeasible.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">2. How does a Perceptron classifier produce a binary output?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>A Perceptron computes a <strong>weighted sum</strong> of its inputs — z = Σ(wᵢ × xᵢ) + bias — and then applies a <strong>step (threshold) activation function</strong> to produce a binary output.
+      If z ≥ 0, output = +1 (positive class); if z &lt; 0, output = -1 or 0 (negative class) — this is the Heaviside step function.
+      The weights wᵢ are learned iteratively: if a prediction is wrong, weights are updated by wᵢ ← wᵢ + η × (yᵢ - ŷᵢ) × xᵢ, where η is the learning rate.
+      This process converges (perceptron convergence theorem) if and only if the data is <strong>linearly separable</strong>.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">3. Define support vectors and explain their significance in SVM.</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Support Vectors</strong> are the data points that lie closest to the decision boundary (hyperplane) in an SVM — they are the critical training examples that directly define and determine the position and orientation of the optimal separating hyperplane.
+      All other training points that are NOT support vectors could be removed, and the decision boundary would remain exactly the same — making SVMs memory-efficient.
+      The <strong>margin</strong> is the distance between the hyperplane and the nearest support vectors from each class; SVM maximizes this margin, giving better generalization.
+      Typically only a small fraction of training examples become support vectors; this sparsity is a key strength of SVMs.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">4. What is the purpose of the Sigmoid function in Logistic Regression?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>The <strong>Sigmoid (Logistic) function</strong> maps any real-valued number to a value between 0 and 1, making it suitable for representing probabilities:</p>
+      <div class="formula">σ(z) = 1 / (1 + e⁻ᶻ) &nbsp;where z = wᵀx + b</div>
+      <p>Its purpose is to transform the linear combination of features (which can be any real number, −∞ to +∞) into a valid probability that the instance belongs to the positive class.
+      The S-shaped curve naturally creates a soft threshold: outputs near 0 or 1 are confident predictions, while outputs near 0.5 are uncertain boundary cases.
+      This allows Logistic Regression to output P(y=1|x), enabling both probabilistic interpretation and classification by applying a 0.5 decision threshold.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">5. Identify the three types of layers in a Multi-Layer Perceptron (MLP).</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>An MLP consists of three types of layers:
+      <strong>1. Input Layer:</strong> Receives the raw feature vector — one neuron per feature. Performs no computation; simply passes values forward to the first hidden layer.
+      <strong>2. Hidden Layer(s):</strong> One or more intermediate layers of neurons that apply learnable weights, biases, and non-linear activation functions (ReLU, sigmoid, tanh) to extract increasingly abstract representations of the data.
+      <strong>3. Output Layer:</strong> Produces the final prediction — one neuron for binary classification (sigmoid), K neurons for K-class classification (softmax), or one neuron for regression (linear). The number and activation of output neurons are determined by the task.</p>
+    </div></div>
+  </div>
+
+  <div class="section-label long">◈ Long Answer Questions — 10 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">1. Define LDA and discuss its dual role as dimensionality reduction and classification tool.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Linear Discriminant Analysis (LDA) is a supervised linear transformation technique that finds the linear combination of features that best separates two or more classes, maximizing between-class variance and minimizing within-class variance."</div>
+
+      <h3>Mathematical Foundation</h3>
+      <p>LDA finds a projection vector w that maximizes the <strong>Fisher Criterion</strong>:</p>
+      <div class="formula">J(w) = (wᵀ S_B w) / (wᵀ S_W w)</div>
+      <p>Where:</p>
+      <ul>
+        <li><strong>S_B</strong> = Between-class scatter matrix: Σₖ nₖ(μₖ - μ)(μₖ - μ)ᵀ</li>
+        <li><strong>S_W</strong> = Within-class scatter matrix: Σₖ Σ_{xᵢ∈Cₖ} (xᵢ - μₖ)(xᵢ - μₖ)ᵀ</li>
+        <li><strong>μₖ</strong> = Mean of class k; <strong>μ</strong> = overall mean; <strong>nₖ</strong> = size of class k</li>
+      </ul>
+      <p>The optimal w is the eigenvector of S_W⁻¹S_B corresponding to the largest eigenvalue.</p>
+
+      <h3>Role 1: Dimensionality Reduction</h3>
+      <p>LDA projects data from p-dimensional feature space onto a (C-1)-dimensional subspace (where C = number of classes), while <em>preserving class discriminability</em>. Unlike PCA (which finds maximum variance directions), LDA finds directions that best separate classes.</p>
+      <ul>
+        <li>For C=2 classes: Projects onto 1D line → single discriminant axis</li>
+        <li>For C=3 classes: Projects onto 2D plane → two discriminant axes</li>
+        <li>Result: Compact representation that retains class-discriminative information</li>
+        <li><strong>Comparison with PCA:</strong> PCA maximizes variance (unsupervised); LDA maximizes class separation (supervised)</li>
+      </ul>
+
+      <h3>Role 2: Classification</h3>
+      <p>After projection, LDA classifies new points by finding which class mean in the projected space the point is closest to:</p>
+      <div class="formula">ŷ = argmin_k d(w·x, w·μₖ)</div>
+      <p>For binary classification, the decision boundary is the perpendicular bisector between the two projected class means. This linear boundary gives LDA its name.</p>
+
+      <h3>Assumptions (for effective LDA)</h3>
+      <ol>
+        <li>Features within each class follow a multivariate Gaussian distribution</li>
+        <li>All classes share the same covariance matrix (homoscedasticity)</li>
+        <li>No perfect multicollinearity among features</li>
+      </ol>
+
+      <h3>When Assumptions Are Violated</h3>
+      <p>If covariance matrices differ across classes → use <strong>Quadratic Discriminant Analysis (QDA)</strong>, which gives quadratic (curved) decision boundaries.</p>
+
+      <h3>Advantages of LDA</h3>
+      <ul>
+        <li>Computationally efficient — closed-form solution (no iterative optimization)</li>
+        <li>Provides optimal dimensionality reduction for classification tasks</li>
+        <li>Interpretable — linear transformation, easy to visualize</li>
+        <li>Works well even with limited training data</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Assumes Gaussian distributions and equal covariance — real data rarely satisfies this</li>
+        <li>Limited to (C-1) discriminant dimensions</li>
+        <li>Struggles with non-linear class boundaries</li>
+        <li>Sensitive to outliers</li>
+      </ul>
+
+      <h3>Applications</h3>
+      <p>Face recognition (AT&T face database), medical classification, document classification, and as preprocessing before other classifiers to reduce computational cost.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">2. Explain the Perceptron Learning Algorithm (PLA) and iterative weight updates.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"The Perceptron is the simplest artificial neural network — a single-layer binary linear classifier that learns a decision boundary (hyperplane) by iteratively adjusting weights based on misclassified examples."</div>
+      <p>Introduced by Frank Rosenblatt in 1958. It is the building block of modern neural networks.</p>
+
+      <h3>Structure</h3>
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <!-- Inputs -->
+          <circle cx="60" cy="60" r="22" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="60" y="65" text-anchor="middle" fill="#4f9cf9" font-size="12">x₁</text>
+          <circle cx="60" cy="110" r="22" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="60" y="115" text-anchor="middle" fill="#4f9cf9" font-size="12">x₂</text>
+          <circle cx="60" cy="160" r="22" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="60" y="165" text-anchor="middle" fill="#4f9cf9" font-size="12">xₙ</text>
+          <text x="60" y="138" text-anchor="middle" fill="#94a3b8" font-size="14">⋮</text>
+          <!-- Weights on arrows -->
+          <line x1="82" y1="68" x2="195" y2="108" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="135" y="83" fill="#e8c97e" font-size="10">w₁</text>
+          <line x1="82" y1="110" x2="195" y2="110" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="130" y="106" fill="#e8c97e" font-size="10">w₂</text>
+          <line x1="82" y1="152" x2="195" y2="112" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="130" y="142" fill="#e8c97e" font-size="10">wₙ</text>
+          <!-- Bias -->
+          <circle cx="60" cy="205" r="18" fill="#1a2540" stroke="#94a3b8" stroke-width="1.5"/>
+          <text x="60" y="210" text-anchor="middle" fill="#94a3b8" font-size="11">b=1</text>
+          <line x1="75" y1="197" x2="195" y2="120" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3"/>
+          <text x="120" y="165" fill="#94a3b8" font-size="9">bias</text>
+          <!-- Summation node -->
+          <circle cx="220" cy="110" r="28" fill="#2a1f10" stroke="#f97c4f" stroke-width="2"/>
+          <text x="220" y="106" text-anchor="middle" fill="#f97c4f" font-size="16">Σ</text>
+          <text x="220" y="124" text-anchor="middle" fill="#94a3b8" font-size="9">wᵀx + b</text>
+          <!-- Activation -->
+          <line x1="248" y1="110" x2="300" y2="110" stroke="#f97c4f" stroke-width="1.5"/>
+          <rect x="300" y="85" width="80" height="50" rx="6" fill="#162b1e" stroke="#4ade80" stroke-width="2"/>
+          <text x="340" y="107" text-anchor="middle" fill="#4ade80" font-size="10">Step</text>
+          <text x="340" y="122" text-anchor="middle" fill="#4ade80" font-size="10">Function</text>
+          <!-- Output -->
+          <line x1="380" y1="110" x2="430" y2="110" stroke="#4ade80" stroke-width="2"/>
+          <circle cx="450" cy="110" r="22" fill="#1a2d4a" stroke="#4ade80" stroke-width="2"/>
+          <text x="450" y="106" text-anchor="middle" fill="#4ade80" font-size="11">ŷ ∈</text>
+          <text x="450" y="121" text-anchor="middle" fill="#4ade80" font-size="11">{0,1}</text>
+        </svg>
+        <p class="caption">Fig 8: Perceptron Structure — Inputs → Weighted Sum → Step Activation → Binary Output</p>
+      </div>
+
+      <h3>Perceptron Learning Algorithm (PLA)</h3>
+      <p><strong>Forward Pass:</strong> Compute ŷ = step(wᵀx + b)</p>
+      <div class="formula">ŷ = 1 if (wᵀx + b) ≥ 0, else ŷ = 0</div>
+
+      <p><strong>Weight Update Rule:</strong> Only update when prediction is WRONG:</p>
+      <div class="formula">wᵢ ← wᵢ + η × (y - ŷ) × xᵢ</div>
+      <div class="formula">b ← b + η × (y - ŷ)</div>
+      <p>where η (eta) = learning rate (small positive constant, e.g., 0.01)</p>
+
+      <h3>Step-by-Step PLA Procedure</h3>
+      <ol>
+        <li><strong>Initialize</strong> all weights w = 0 (or small random values)</li>
+        <li><strong>For each epoch</strong> (pass through training data):</li>
+        <li>&nbsp;&nbsp;&nbsp;For each training example (x, y):</li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compute ŷ = step(wᵀx + b)</li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If ŷ ≠ y (misclassified): update weights using rule above</li>
+        <li>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;If ŷ = y (correct): do nothing (weights unchanged)</li>
+        <li><strong>Stop</strong> when all examples classified correctly, or max epochs reached</li>
+      </ol>
+
+      <h3>Update Analysis</h3>
+      <table>
+        <tr><th>True (y)</th><th>Predicted (ŷ)</th><th>Error (y-ŷ)</th><th>Weight Update</th></tr>
+        <tr><td>1</td><td>0 (missed +ve)</td><td>+1</td><td>w += η×x (move boundary toward positive)</td></tr>
+        <tr><td>0</td><td>1 (false alarm)</td><td>-1</td><td>w -= η×x (move boundary away from negative)</td></tr>
+        <tr><td>Correct</td><td>Correct</td><td>0</td><td>No update</td></tr>
+      </table>
+
+      <h3>Perceptron Convergence Theorem</h3>
+      <p>If the data is <strong>linearly separable</strong>, PLA is guaranteed to converge to a solution in a finite number of steps. The number of updates is bounded by (R/γ)², where R = max feature norm, γ = margin size.</p>
+
+      <h3>Limitations</h3>
+      <ul>
+        <li>Cannot solve non-linearly separable problems (e.g., XOR problem — famously proved by Minsky & Papert 1969)</li>
+        <li>Only binary classification (extensions needed for multiclass)</li>
+        <li>No convergence guarantee if data is NOT linearly separable</li>
+        <li>Solution: Multi-Layer Perceptron (MLP) with non-linear activations</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">3. Discuss the fundamental goal of SVM in creating an optimal decision boundary.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Support Vector Machine (SVM) is a supervised learning algorithm that finds the optimal hyperplane that maximizes the margin between two classes, providing the best generalization to unseen data."</div>
+
+      <h3>The Fundamental Goal: Maximum Margin</h3>
+      <p>Many hyperplanes can separate linearly separable data. SVM finds the <strong>unique optimal hyperplane</strong> that has the maximum margin — maximizing the geometric distance between the boundary and the closest points of each class (support vectors).</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <rect width="500" height="300" fill="#10182a" rx="6"/>
+          <!-- Positive class (circles) -->
+          <circle cx="320" cy="80" r="12" fill="none" stroke="#4f9cf9" stroke-width="2"/>
+          <circle cx="360" cy="120" r="12" fill="none" stroke="#4f9cf9" stroke-width="2"/>
+          <circle cx="380" cy="70" r="12" fill="none" stroke="#4f9cf9" stroke-width="2"/>
+          <circle cx="340" cy="160" r="12" fill="none" stroke="#4f9cf9" stroke-width="2"/>
+          <circle cx="420" cy="100" r="12" fill="none" stroke="#4f9cf9" stroke-width="2"/>
+          <!-- Negative class (squares) -->
+          <rect x="80" y="140" width="22" height="22" fill="none" stroke="#f97c4f" stroke-width="2"/>
+          <rect x="120" y="100" width="22" height="22" fill="none" stroke="#f97c4f" stroke-width="2"/>
+          <rect x="90" y="200" width="22" height="22" fill="none" stroke="#f97c4f" stroke-width="2"/>
+          <rect x="150" y="170" width="22" height="22" fill="none" stroke="#f97c4f" stroke-width="2"/>
+          <rect x="60" y="80" width="22" height="22" fill="none" stroke="#f97c4f" stroke-width="2"/>
+          <!-- Optimal hyperplane (middle) -->
+          <line x1="230" y1="10" x2="240" y2="290" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="242" y="30" fill="#4ade80" font-size="10" font-weight="bold">Optimal Hyperplane</text>
+          <!-- Margin boundaries -->
+          <line x1="200" y1="10" x2="210" y2="290" stroke="#e8c97e" stroke-width="1.5" stroke-dasharray="6,3"/>
+          <line x1="260" y1="10" x2="270" y2="290" stroke="#e8c97e" stroke-width="1.5" stroke-dasharray="6,3"/>
+          <!-- Support vectors (highlighted) -->
+          <circle cx="340" cy="160" r="18" fill="none" stroke="#e8c97e" stroke-width="2.5"/>
+          <rect x="148" y="168" width="26" height="26" fill="none" stroke="#e8c97e" stroke-width="2.5"/>
+          <!-- Margin annotation -->
+          <line x1="207" y1="150" x2="263" y2="150" stroke="#e8c97e" stroke-width="1.5" marker-end="url(#mend)" marker-start="url(#mstart)"/>
+          <text x="235" y="145" text-anchor="middle" fill="#e8c97e" font-size="10">Margin</text>
+          <defs>
+            <marker id="mend" markerWidth="6" markerHeight="6" refX="6" refY="3" orient="auto"><polygon points="0 0, 6 3, 0 6" fill="#e8c97e"/></marker>
+            <marker id="mstart" markerWidth="6" markerHeight="6" refX="0" refY="3" orient="auto"><polygon points="6 0, 6 6, 0 3" fill="#e8c97e"/></marker>
+          </defs>
+          <!-- Labels -->
+          <text x="380" y="250" fill="#4f9cf9" font-size="11">Class +1</text>
+          <text x="80" y="250" fill="#f97c4f" font-size="11">Class -1</text>
+          <text x="130" y="280" fill="#e8c97e" font-size="9">★ = Support Vectors</text>
+        </svg>
+        <p class="caption">Fig 9: SVM — Optimal hyperplane maximizes margin between support vectors</p>
+      </div>
+
+      <h3>Mathematical Formulation</h3>
+      <p>The decision boundary (hyperplane) is: <strong>wᵀx + b = 0</strong></p>
+      <ul>
+        <li>Positive class support vectors lie on: wᵀx + b = +1</li>
+        <li>Negative class support vectors lie on: wᵀx + b = -1</li>
+        <li>Margin width = 2/||w||</li>
+      </ul>
+      <p><strong>Objective:</strong> Maximize margin = minimize ||w||² subject to yᵢ(wᵀxᵢ + b) ≥ 1 for all training points</p>
+      <div class="formula">Minimize: (1/2)||w||² &nbsp;&nbsp; Subject to: yᵢ(wᵀxᵢ + b) ≥ 1</div>
+      <p>Solved using <strong>Lagrange multipliers / Quadratic Programming</strong></p>
+
+      <h3>Hard Margin vs Soft Margin SVM</h3>
+      <table>
+        <tr><th>Type</th><th>Description</th><th>Parameter</th></tr>
+        <tr><td>Hard Margin</td><td>Zero tolerance for misclassification — requires perfectly separable data</td><td>None</td></tr>
+        <tr><td>Soft Margin</td><td>Allows some violations (slack variables ξᵢ) — handles overlapping classes</td><td>C (penalty parameter)</td></tr>
+      </table>
+      <div class="formula">Soft Margin: Minimize (1/2)||w||² + C × Σᵢ ξᵢ</div>
+      <p>C controls the trade-off: <strong>Large C</strong> → few violations (risk overfitting); <strong>Small C</strong> → many violations allowed (wider margin, simpler boundary)</p>
+
+      <h3>Why Maximum Margin?</h3>
+      <ul>
+        <li>A larger margin means the model is more robust to small perturbations in test data</li>
+        <li>The margin acts as a <em>confidence buffer</em> — test points far from boundary get more reliable classifications</li>
+        <li>Theoretical guarantee: generalization error bound decreases as margin increases (VC theory)</li>
+      </ul>
+
+      <h3>Advantages of SVM</h3>
+      <ul>
+        <li>Very effective in high-dimensional spaces (text classification, genomics)</li>
+        <li>Memory efficient — only support vectors are stored</li>
+        <li>Versatile — different kernels for different problem types</li>
+        <li>Strong theoretical foundation and generalization guarantees</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Slow training for large datasets — O(n² to n³) complexity</li>
+        <li>Feature scaling required</li>
+        <li>Requires careful kernel and C parameter selection</li>
+        <li>Less interpretable than decision trees</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">4. Explain the Kernel Trick and why it is essential for non-linear classification with SVM.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>The Problem: Non-Linear Data</h3>
+      <p>Many real-world datasets are <strong>not linearly separable</strong> in their original feature space — no straight line/plane can perfectly divide the classes. Examples: XOR problem, circular clusters, concentric rings.</p>
+
+      <h3>Solution: Feature Space Mapping</h3>
+      <p>One approach: Map data to a <strong>higher-dimensional feature space</strong> φ(x) where it becomes linearly separable, then find the maximum margin hyperplane there.</p>
+      <p><em>Example:</em> Data in 2D (x₁, x₂) mapped to 3D (x₁², √2·x₁x₂, x₂²) where circular boundary in 2D becomes a linear plane in 3D.</p>
+
+      <h3>The Problem with Explicit Mapping</h3>
+      <p>Explicitly computing φ(x) for every training point can be <strong>computationally catastrophic</strong> — mapping to millions of dimensions is infeasible in time and memory.</p>
+
+      <h3>The Kernel Trick</h3>
+      <div class="def-box">"The Kernel Trick exploits the observation that SVMs only need dot products φ(xᵢ)·φ(xⱼ) between mapped vectors — never the mapped vectors themselves. A kernel function K(xᵢ,xⱼ) computes this dot product DIRECTLY in the original space, avoiding explicit mapping."</div>
+      <div class="formula">K(xᵢ, xⱼ) = φ(xᵢ)ᵀ · φ(xⱼ)</div>
+      <p>The SVM dual problem replaces all dot products with kernel evaluations:</p>
+      <div class="formula">Decision: ŷ = sign( Σᵢ αᵢ yᵢ K(xᵢ, x) + b )</div>
+      <p>where αᵢ are Lagrange multipliers (non-zero only for support vectors)</p>
+
+      <h3>Common Kernel Functions</h3>
+      <table>
+        <tr><th>Kernel</th><th>Formula</th><th>Implicit Space</th><th>Best For</th></tr>
+        <tr><td>Linear</td><td>K(x,z) = xᵀz</td><td>Original space</td><td>Linearly separable data, text</td></tr>
+        <tr><td>Polynomial</td><td>K(x,z) = (xᵀz + c)^d</td><td>Degree-d feature space</td><td>Image classification</td></tr>
+        <tr><td>RBF (Gaussian)</td><td>K(x,z) = exp(-γ||x-z||²)</td><td>Infinite-dimensional!</td><td>General purpose, most common</td></tr>
+        <tr><td>Sigmoid</td><td>K(x,z) = tanh(αxᵀz + c)</td><td>Neural network-like</td><td>NLP tasks</td></tr>
+      </table>
+
+      <h3>Why RBF Kernel is Powerful</h3>
+      <p>The RBF kernel implicitly maps data to an <strong>infinite-dimensional</strong> Hilbert space. This means it can represent infinitely complex boundaries — yet the computation K(xᵢ,xⱼ) = exp(-γ||xᵢ-xⱼ||²) is just one exponentiation! γ controls the influence radius: large γ = localized, wiggly boundary; small γ = smooth, global boundary.</p>
+
+      <h3>Mercer's Theorem</h3>
+      <p>A function K(x,z) is a valid kernel if and only if the kernel matrix (Gram matrix) K where Kᵢⱼ = K(xᵢ,xⱼ) is <strong>positive semi-definite</strong>. This guarantees the existence of a valid feature space φ.</p>
+
+      <h3>Summary: Why the Kernel Trick is Essential</h3>
+      <ul>
+        <li><strong>Computational efficiency:</strong> O(n²) kernel computations vs potentially infinite-dimensional explicit mapping</li>
+        <li><strong>Non-linear boundaries:</strong> Enables SVM (a linear classifier) to separate non-linear data</li>
+        <li><strong>Generality:</strong> Different kernels work for different data types (text, images, graphs, sequences)</li>
+        <li><strong>Memory efficient:</strong> Only store kernel values between support vectors at prediction time</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">5. a) Compare Linear Regression vs Logistic Regression &nbsp; b) Describe MLP structural design</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Part a) Linear Regression vs Logistic Regression</h3>
+      <table>
+        <tr><th>Property</th><th>Linear Regression</th><th>Logistic Regression</th></tr>
+        <tr><td>Task</td><td>Regression (continuous output)</td><td>Classification (discrete output)</td></tr>
+        <tr><td>Output Range</td><td>(-∞, +∞) — any real number</td><td>(0, 1) — probability</td></tr>
+        <tr><td>Activation</td><td>Identity: ŷ = wᵀx + b</td><td>Sigmoid: P(y=1) = 1/(1+e^(-wᵀx-b))</td></tr>
+        <tr><td>Loss Function</td><td>Mean Squared Error (MSE)</td><td>Binary Cross-Entropy (Log Loss)</td></tr>
+        <tr><td>Optimization</td><td>Closed-form (Normal Equation) or GD</td><td>Gradient Descent (no closed form)</td></tr>
+        <tr><td>Decision boundary</td><td>N/A (predicts values)</td><td>Linear hyperplane (P=0.5 threshold)</td></tr>
+        <tr><td>Assumption</td><td>Linear relationship, normal errors</td><td>Log-odds linear in features</td></tr>
+        <tr><td>Example</td><td>House price, temperature forecast</td><td>Spam detection, disease diagnosis</td></tr>
+      </table>
+      <div class="formula">Linear Regression: ŷ = β₀ + β₁x₁ + β₂x₂ + ... + βₙxₙ</div>
+      <div class="formula">Logistic Regression: P(y=1|x) = 1 / (1 + e^(-(β₀ + β₁x₁ + ... + βₙxₙ)))</div>
+      <p>Logistic Regression is essentially Linear Regression + Sigmoid function + threshold for classification. Despite the name, it is a classification algorithm, not regression.</p>
+
+      <hr class="divider">
+
+      <h3>Part b) Multi-Layer Perceptron (MLP) Structural Design</h3>
+      <div class="def-box">"An MLP is a fully connected feedforward neural network with one or more hidden layers, capable of learning non-linear decision boundaries through composition of linear transformations and non-linear activation functions."</div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 260" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <rect width="500" height="260" fill="#10182a" rx="6"/>
+          <!-- Input Layer -->
+          <text x="75" y="20" text-anchor="middle" fill="#4f9cf9" font-size="11" font-weight="bold">Input Layer</text>
+          <circle cx="75" cy="60" r="20" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="75" y="65" text-anchor="middle" fill="#4f9cf9" font-size="11">x₁</text>
+          <circle cx="75" cy="120" r="20" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="75" y="125" text-anchor="middle" fill="#4f9cf9" font-size="11">x₂</text>
+          <circle cx="75" cy="180" r="20" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="75" y="185" text-anchor="middle" fill="#4f9cf9" font-size="11">x₃</text>
+          <circle cx="75" cy="240" r="20" fill="#1a2540" stroke="#4f9cf9" stroke-width="2"/>
+          <text x="75" y="245" text-anchor="middle" fill="#4f9cf9" font-size="11">x₄</text>
+          <!-- Hidden Layer 1 -->
+          <text x="215" y="20" text-anchor="middle" fill="#f97c4f" font-size="11" font-weight="bold">Hidden Layer 1</text>
+          <circle cx="215" cy="50" r="20" fill="#2a1f10" stroke="#f97c4f" stroke-width="2"/>
+          <text x="215" y="54" text-anchor="middle" fill="#f97c4f" font-size="9">ReLU</text>
+          <circle cx="215" cy="110" r="20" fill="#2a1f10" stroke="#f97c4f" stroke-width="2"/>
+          <text x="215" y="114" text-anchor="middle" fill="#f97c4f" font-size="9">ReLU</text>
+          <circle cx="215" cy="170" r="20" fill="#2a1f10" stroke="#f97c4f" stroke-width="2"/>
+          <text x="215" y="174" text-anchor="middle" fill="#f97c4f" font-size="9">ReLU</text>
+          <circle cx="215" cy="230" r="20" fill="#2a1f10" stroke="#f97c4f" stroke-width="2"/>
+          <text x="215" y="234" text-anchor="middle" fill="#f97c4f" font-size="9">ReLU</text>
+          <!-- Hidden Layer 2 -->
+          <text x="340" y="20" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="bold">Hidden Layer 2</text>
+          <circle cx="340" cy="80" r="20" fill="#2a1a2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="340" y="84" text-anchor="middle" fill="#a78bfa" font-size="9">ReLU</text>
+          <circle cx="340" cy="150" r="20" fill="#2a1a2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="340" y="154" text-anchor="middle" fill="#a78bfa" font-size="9">ReLU</text>
+          <circle cx="340" cy="220" r="20" fill="#2a1a2e" stroke="#a78bfa" stroke-width="2"/>
+          <text x="340" y="224" text-anchor="middle" fill="#a78bfa" font-size="9">ReLU</text>
+          <!-- Output Layer -->
+          <text x="440" y="20" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="bold">Output</text>
+          <circle cx="440" cy="120" r="22" fill="#162b1e" stroke="#4ade80" stroke-width="2.5"/>
+          <text x="440" y="117" text-anchor="middle" fill="#4ade80" font-size="9">Soft-</text>
+          <text x="440" y="129" text-anchor="middle" fill="#4ade80" font-size="9">max</text>
+          <!-- Connections input to h1 (sampled) -->
+          <line x1="95" y1="60" x2="195" y2="50" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="60" x2="195" y2="110" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="120" x2="195" y2="50" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="120" x2="195" y2="170" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="180" x2="195" y2="110" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="180" x2="195" y2="230" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="240" x2="195" y2="170" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <line x1="95" y1="240" x2="195" y2="230" stroke="#4f9cf9" stroke-width="0.7" opacity="0.5"/>
+          <!-- H1 to H2 -->
+          <line x1="235" y1="50" x2="320" y2="80" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <line x1="235" y1="110" x2="320" y2="80" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <line x1="235" y1="110" x2="320" y2="150" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <line x1="235" y1="170" x2="320" y2="150" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <line x1="235" y1="170" x2="320" y2="220" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <line x1="235" y1="230" x2="320" y2="220" stroke="#f97c4f" stroke-width="0.7" opacity="0.5"/>
+          <!-- H2 to output -->
+          <line x1="360" y1="80" x2="418" y2="120" stroke="#a78bfa" stroke-width="1" opacity="0.7"/>
+          <line x1="360" y1="150" x2="418" y2="120" stroke="#a78bfa" stroke-width="1" opacity="0.7"/>
+          <line x1="360" y1="220" x2="418" y2="120" stroke="#a78bfa" stroke-width="1" opacity="0.7"/>
+        </svg>
+        <p class="caption">Fig 10: MLP Architecture — 4 inputs, 2 hidden layers (4+3 neurons), 1 output with Softmax</p>
+      </div>
+
+      <h3>Layer Descriptions</h3>
+      <p><strong>Input Layer:</strong> Receives raw feature values (one neuron per feature). No computation — just passes values forward. Size = number of features p.</p>
+      <p><strong>Hidden Layers:</strong> Each neuron computes: aₗ = f(Wₗaₗˌˡˢᵗ + bₗ) where f is an activation function. Common activations:</p>
+      <ul>
+        <li><strong>ReLU</strong>: max(0, z) — default choice, avoids vanishing gradient</li>
+        <li><strong>Tanh</strong>: (eᶻ - e⁻ᶻ)/(eᶻ + e⁻ᶻ) — zero-centered, range (-1,1)</li>
+        <li><strong>Sigmoid</strong>: 1/(1+e⁻ᶻ) — historically used, now mostly in output layer</li>
+      </ul>
+      <p><strong>Output Layer:</strong></p>
+      <ul>
+        <li>Binary classification: 1 neuron + Sigmoid → probability in (0,1)</li>
+        <li>Multiclass (C classes): C neurons + Softmax → probability distribution over C classes</li>
+        <li>Regression: 1 neuron + Linear (identity) → continuous value</li>
+      </ul>
+
+      <h3>Training: Backpropagation</h3>
+      <p>MLP is trained using <strong>gradient descent + backpropagation</strong>: compute loss, propagate gradients backward through layers using chain rule, update all weights simultaneously. Optimizer choices: SGD, Adam, RMSProp.</p>
+    </div></div>
+  </div>
+</div>
+
+<!-- ==================== UNIT 5 ==================== -->
+<div id="u5" class="unit">
+  <div class="section-label short">◈ Short Answer Questions — 2 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">1. What is the fundamental difference between hard clustering and soft clustering?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>In <strong>Hard Clustering</strong>, each data point is assigned to <em>exactly one</em> cluster with certainty — membership is binary (0 or 1). Example: K-Means assigns every point to the single nearest centroid with no ambiguity.
+      In <strong>Soft Clustering</strong> (Fuzzy Clustering), each data point has a <em>degree of membership</em> (probability or fuzzy value between 0 and 1) in every cluster simultaneously. Example: Fuzzy C-Means gives membership coefficient uᵢⱼ ∈ [0,1] for each point-cluster pair.
+      Hard clustering suits well-separated, distinct clusters; soft clustering is better when clusters overlap or a data point naturally belongs to multiple groups (e.g., a news article on "climate and economics").
+      The constraint for hard: Σ membership = 1 and each = 0 or 1; for soft: Σ uᵢⱼ = 1 (probabilities sum to 1) but each uᵢⱼ can be any value in [0,1].</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">2. What distinguishes horizontal partitioning from vertical partitioning in database systems?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p><strong>Horizontal Partitioning</strong> divides a database table by <em>rows</em> — each partition contains a subset of the records (tuples) but all columns. Example: Customer table partitioned by region (North/South/East/West), each shard has same columns but different customers.
+      <strong>Vertical Partitioning</strong> divides a table by <em>columns</em> — each partition contains a subset of attributes for all rows. Example: Splitting a user table into (user_id, name, email) and (user_id, address, phone, preferences) — useful when some columns are accessed far more frequently than others.
+      Horizontal partitioning improves parallelism and load balancing; vertical partitioning reduces I/O by reading only needed columns.
+      Both techniques are used in distributed databases and data warehouses to optimize query performance and storage efficiency.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">3. What is the primary requirement/drawback of K-Means before the process begins?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>The primary requirement and major drawback of K-Means is that the number of clusters <strong>K must be specified before the algorithm begins</strong> — it cannot automatically determine the optimal number of clusters from the data.
+      Choosing K incorrectly is catastrophic: too small and distinct clusters get merged; too large and natural clusters get fragmented into meaningless sub-groups.
+      Additional drawbacks include sensitivity to initial centroid placement (poor initialization can cause convergence to local minima — addressed by K-Means++ initialization), sensitivity to outliers (extreme points pull centroids away from true cluster centers), and the assumption of spherical, equal-sized clusters.
+      Methods to choose K: Elbow Method (plot inertia vs K, find the "elbow"), Silhouette Score analysis, Gap Statistic, or domain knowledge.</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">4. What is the core purpose of the Expectation-Maximization (EM) algorithm in clustering?</span><span class="marks short-m">2 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <p>The <strong>EM algorithm</strong> is an iterative optimization technique for finding Maximum Likelihood Estimates (MLE) in probabilistic models with <em>latent (hidden) variables</em> — in clustering, the cluster assignments are the hidden variables.
+      It alternates between two steps: the <strong>E-step (Expectation)</strong> computes the probability of each point belonging to each cluster given current model parameters; the <strong>M-step (Maximization)</strong> updates model parameters (means, covariances, mixing weights) to maximize the expected log-likelihood computed in the E-step.
+      In Gaussian Mixture Models (GMM), EM finds the parameters of each Gaussian component and the mixture weights — essentially a soft, probabilistic version of K-Means.
+      EM is guaranteed to converge (though possibly to a local maximum) and provides posterior probabilities of cluster membership, making it a principled soft clustering method.</p>
+    </div></div>
+  </div>
+
+  <div class="section-label long">◈ Long Answer Questions — 10 Marks Each</div>
+
+  <div class="qa-card open">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">5. Explain K-Means clustering — procedural steps, centroid concept, advantages and disadvantages.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"K-Means is a centroid-based, iterative, unsupervised clustering algorithm that partitions n data points into K non-overlapping clusters by minimizing the within-cluster sum of squared distances (inertia)."</div>
+
+      <h3>The Centroid</h3>
+      <p>A <strong>centroid</strong> is the geometric center (mean vector) of all points in a cluster. For cluster Cₖ with nₖ points:</p>
+      <div class="formula">μₖ = (1/nₖ) × Σ_{xᵢ ∈ Cₖ} xᵢ</div>
+
+      <h3>Objective Function (Inertia)</h3>
+      <div class="formula">J = Σₖ₌₁ᴷ Σ_{xᵢ ∈ Cₖ} ||xᵢ - μₖ||²</div>
+      <p>K-Means minimizes J — the total sum of squared distances from each point to its assigned cluster centroid.</p>
+
+      <h3>Algorithm Steps</h3>
+      <ol>
+        <li><strong>Initialize:</strong> Randomly place K centroids (or use K-Means++ for smarter initialization)</li>
+        <li><strong>Assignment Step (E-step analogy):</strong> Assign each point xᵢ to the nearest centroid:
+          <div class="formula">cᵢ = argmin_k ||xᵢ - μₖ||²</div>
+        </li>
+        <li><strong>Update Step (M-step analogy):</strong> Recompute each centroid as the mean of its assigned points:
+          <div class="formula">μₖ = mean of all xᵢ where cᵢ = k</div>
+        </li>
+        <li><strong>Repeat</strong> steps 2–3 until centroids converge (change &lt; threshold) or max iterations reached</li>
+      </ol>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 560 200" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:560px">
+          <rect width="560" height="200" fill="#10182a" rx="6"/>
+          <!-- Step 1: Initialize -->
+          <text x="70" y="18" text-anchor="middle" fill="#e8c97e" font-size="10" font-weight="bold">1. Initialize (K=2)</text>
+          <circle cx="55" cy="60" r="5" fill="#94a3b8"/>
+          <circle cx="75" cy="80" r="5" fill="#94a3b8"/>
+          <circle cx="65" cy="100" r="5" fill="#94a3b8"/>
+          <circle cx="90" cy="70" r="5" fill="#94a3b8"/>
+          <circle cx="55" cy="40" r="5" fill="#94a3b8"/>
+          <circle cx="50" cy="150" r="5" fill="#94a3b8"/>
+          <circle cx="75" cy="160" r="5" fill="#94a3b8"/>
+          <circle cx="90" cy="145" r="5" fill="#94a3b8"/>
+          <!-- Initial centroids (random) -->
+          <polygon points="60,55 54,70 66,70" fill="#f97c4f"/>
+          <polygon points="85,115 79,130 91,130" fill="#4f9cf9"/>
+          <!-- Arrow -->
+          <text x="130" y="100" fill="#4ade80" font-size="20">→</text>
+          <!-- Step 2: Assign -->
+          <text x="220" y="18" text-anchor="middle" fill="#e8c97e" font-size="10" font-weight="bold">2. Assign to nearest</text>
+          <circle cx="155" cy="60" r="5" fill="#f97c4f"/>
+          <circle cx="175" cy="80" r="5" fill="#f97c4f"/>
+          <circle cx="165" cy="100" r="5" fill="#f97c4f"/>
+          <circle cx="190" cy="70" r="5" fill="#f97c4f"/>
+          <circle cx="155" cy="40" r="5" fill="#f97c4f"/>
+          <circle cx="150" cy="150" r="5" fill="#4f9cf9"/>
+          <circle cx="175" cy="160" r="5" fill="#4f9cf9"/>
+          <circle cx="190" cy="145" r="5" fill="#4f9cf9"/>
+          <polygon points="160,55 154,70 166,70" fill="#f97c4f"/>
+          <polygon points="185,115 179,130 191,130" fill="#4f9cf9"/>
+          <!-- Arrow -->
+          <text x="280" y="100" fill="#4ade80" font-size="20">→</text>
+          <!-- Step 3: Update centroids -->
+          <text x="370" y="18" text-anchor="middle" fill="#e8c97e" font-size="10" font-weight="bold">3. Update centroids</text>
+          <circle cx="305" cy="60" r="5" fill="#f97c4f"/>
+          <circle cx="325" cy="80" r="5" fill="#f97c4f"/>
+          <circle cx="315" cy="100" r="5" fill="#f97c4f"/>
+          <circle cx="340" cy="70" r="5" fill="#f97c4f"/>
+          <circle cx="305" cy="40" r="5" fill="#f97c4f"/>
+          <circle cx="300" cy="150" r="5" fill="#4f9cf9"/>
+          <circle cx="325" cy="160" r="5" fill="#4f9cf9"/>
+          <circle cx="340" cy="145" r="5" fill="#4f9cf9"/>
+          <!-- New centroids (moved) -->
+          <polygon points="322,67 316,82 328,82" fill="#f97c4f" stroke="white" stroke-width="1"/>
+          <polygon points="322,150 316,165 328,165" fill="#4f9cf9" stroke="white" stroke-width="1"/>
+          <!-- Arrow -->
+          <text x="430" y="100" fill="#4ade80" font-size="20">→</text>
+          <!-- Step 4: Converged -->
+          <text x="510" y="18" text-anchor="middle" fill="#e8c97e" font-size="10" font-weight="bold">4. Converged</text>
+          <circle cx="455" cy="60" r="5" fill="#f97c4f"/>
+          <circle cx="475" cy="80" r="5" fill="#f97c4f"/>
+          <circle cx="465" cy="100" r="5" fill="#f97c4f"/>
+          <circle cx="490" cy="70" r="5" fill="#f97c4f"/>
+          <circle cx="455" cy="40" r="5" fill="#f97c4f"/>
+          <circle cx="450" cy="150" r="5" fill="#4f9cf9"/>
+          <circle cx="475" cy="160" r="5" fill="#4f9cf9"/>
+          <circle cx="490" cy="145" r="5" fill="#4f9cf9"/>
+          <!-- Stable centroids -->
+          <polygon points="472,67 466,82 478,82" fill="#f97c4f" stroke="white" stroke-width="1.5"/>
+          <polygon points="472,150 466,165 478,165" fill="#4f9cf9" stroke="white" stroke-width="1.5"/>
+          <text x="490" y="185" fill="#4ade80" font-size="9">✓ Done</text>
+        </svg>
+        <p class="caption">Fig 11: K-Means Iteration — Initialize → Assign → Update → Repeat until convergence</p>
+      </div>
+
+      <h3>K-Means++ Initialization</h3>
+      <p>Standard random initialization can lead to poor convergence. K-Means++ selects centroids probabilistically: first centroid is chosen randomly; each subsequent centroid is chosen with probability proportional to D(x)² — the squared distance from the nearest existing centroid. This spreads initial centroids apart, greatly improving convergence speed and final quality.</p>
+
+      <h3>Time Complexity</h3>
+      <div class="formula">O(n × K × d × I)</div>
+      <p>where n = data points, K = clusters, d = dimensions, I = iterations</p>
+
+      <h3>Choosing K — Elbow Method</h3>
+      <p>Plot inertia J vs values of K. As K increases, inertia decreases. The "elbow" point where the rate of decrease slows sharply is the optimal K.</p>
+
+      <h3>Advantages</h3>
+      <ul>
+        <li>Simple to implement and understand</li>
+        <li>Scales well to large datasets — linear time complexity</li>
+        <li>Guaranteed to converge (though to local minimum)</li>
+        <li>Works well for compact, spherical, well-separated clusters</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Must specify K in advance — unknown in practice</li>
+        <li>Sensitive to initial centroid placement — may converge to local minima</li>
+        <li>Sensitive to outliers — outliers heavily distort centroid positions</li>
+        <li>Assumes spherical, equal-sized, similar-density clusters — fails for elongated or irregular shapes</li>
+        <li>Cannot handle categorical data directly (use K-Modes for categorical)</li>
+      </ul>
+
+      <h3>Variants</h3>
+      <ul>
+        <li><strong>K-Medoids (PAM):</strong> Centroid = actual data point (more robust to outliers)</li>
+        <li><strong>Mini-Batch K-Means:</strong> Uses random small batches — faster for large datasets</li>
+        <li><strong>K-Modes:</strong> Uses mode instead of mean — handles categorical data</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">6. Compare Agglomerative and Divisive approaches to hierarchical clustering.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Definition</h3>
+      <div class="def-box">"Hierarchical Clustering creates a tree-like hierarchy (dendrogram) of nested clusters, allowing inspection of clusters at any level of granularity without specifying K in advance."</div>
+
+      <h3>Two Strategies</h3>
+
+      <h3>1. Agglomerative Clustering (Bottom-Up)</h3>
+      <p><strong>Approach:</strong> Start with each point as its own cluster → iteratively merge the two most similar clusters → until all points are in one cluster.</p>
+      <ol>
+        <li>Initialize: n clusters (one per data point)</li>
+        <li>Compute pairwise distances between all clusters</li>
+        <li>Merge the two closest clusters based on linkage criterion</li>
+        <li>Update distance matrix</li>
+        <li>Repeat until 1 cluster remains</li>
+        <li>Cut dendrogram at desired level to get K clusters</li>
+      </ol>
+      <p><strong>Complexity:</strong> O(n³) time, O(n²) space — can be reduced to O(n² log n) with priority queues</p>
+
+      <h3>2. Divisive Clustering (Top-Down)</h3>
+      <p><strong>Approach:</strong> Start with all points in one cluster → iteratively split the most dissimilar cluster → until each point is its own cluster (or stopping criterion).</p>
+      <ol>
+        <li>Initialize: 1 cluster (all points)</li>
+        <li>Find the cluster with highest intra-cluster dissimilarity</li>
+        <li>Split it into 2 sub-clusters (using flat clustering like K-Means with K=2)</li>
+        <li>Repeat until desired number of clusters or stopping criterion</li>
+      </ol>
+      <p><strong>Complexity:</strong> O(2ⁿ) in worst case (exponential) — computationally expensive but considers the global structure first</p>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 580 220" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:580px">
+          <rect width="580" height="220" fill="#10182a" rx="6"/>
+          <!-- AGGLOMERATIVE (left side) -->
+          <text x="145" y="18" text-anchor="middle" fill="#4ade80" font-size="12" font-weight="bold">AGGLOMERATIVE (Bottom-Up)</text>
+          <!-- Level 0: individual points -->
+          <circle cx="30" cy="190" r="8" fill="#4f9cf9"/>
+          <circle cx="60" cy="190" r="8" fill="#4f9cf9"/>
+          <circle cx="100" cy="190" r="8" fill="#a78bfa"/>
+          <circle cx="130" cy="190" r="8" fill="#a78bfa"/>
+          <circle cx="170" cy="190" r="8" fill="#f97c4f"/>
+          <circle cx="200" cy="190" r="8" fill="#f97c4f"/>
+          <circle cx="240" cy="190" r="8" fill="#4ade80"/>
+          <!-- Level 1: merge A+B, C+D -->
+          <line x1="30" y1="182" x2="30" y2="155" stroke="#4f9cf9" stroke-width="1.5"/>
+          <line x1="60" y1="182" x2="60" y2="155" stroke="#4f9cf9" stroke-width="1.5"/>
+          <line x1="30" y1="155" x2="60" y2="155" stroke="#4f9cf9" stroke-width="1.5"/>
+          <circle cx="45" cy="155" r="1" fill="#4f9cf9"/>
+          <line x1="100" y1="182" x2="100" y2="155" stroke="#a78bfa" stroke-width="1.5"/>
+          <line x1="130" y1="182" x2="130" y2="155" stroke="#a78bfa" stroke-width="1.5"/>
+          <line x1="100" y1="155" x2="130" y2="155" stroke="#a78bfa" stroke-width="1.5"/>
+          <line x1="170" y1="182" x2="170" y2="155" stroke="#f97c4f" stroke-width="1.5"/>
+          <line x1="200" y1="182" x2="200" y2="155" stroke="#f97c4f" stroke-width="1.5"/>
+          <line x1="170" y1="155" x2="200" y2="155" stroke="#f97c4f" stroke-width="1.5"/>
+          <!-- Level 2 merges -->
+          <line x1="45" y1="155" x2="45" y2="115" stroke="#4f9cf9" stroke-width="1.5"/>
+          <line x1="115" y1="155" x2="115" y2="115" stroke="#a78bfa" stroke-width="1.5"/>
+          <line x1="45" y1="115" x2="115" y2="115" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="185" y1="155" x2="185" y2="115" stroke="#f97c4f" stroke-width="1.5"/>
+          <line x1="240" y1="182" x2="240" y2="115" stroke="#4ade80" stroke-width="1.5"/>
+          <line x1="185" y1="115" x2="240" y2="115" stroke="#e8c97e" stroke-width="1.5"/>
+          <!-- Final merge -->
+          <line x1="80" y1="115" x2="80" y2="70" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="212" y1="115" x2="212" y2="70" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="80" y1="70" x2="212" y2="70" stroke="#e8c97e" stroke-width="1.5"/>
+          <line x1="146" y1="70" x2="146" y2="40" stroke="#e8c97e" stroke-width="2"/>
+          <text x="146" y="36" text-anchor="middle" fill="#e8c97e" font-size="10">ROOT</text>
+          <!-- Direction arrow -->
+          <text x="145" y="210" text-anchor="middle" fill="#4ade80" font-size="9">▲ Merging upward</text>
+
+          <!-- DIVISIVE (right side) -->
+          <text x="430" y="18" text-anchor="middle" fill="#f97c4f" font-size="12" font-weight="bold">DIVISIVE (Top-Down)</text>
+          <line x1="430" y1="25" x2="430" y2="55" stroke="#e8c97e" stroke-width="2"/>
+          <text x="430" y="70" text-anchor="middle" fill="#e8c97e" font-size="10">All Data</text>
+          <line x1="390" y1="75" x2="390" y2="105" stroke="#f97c4f" stroke-width="1.5"/>
+          <line x1="470" y1="75" x2="470" y2="105" stroke="#4f9cf9" stroke-width="1.5"/>
+          <line x1="390" y1="75" x2="470" y2="75" stroke="#e8c97e" stroke-width="1.5"/>
+          <text x="390" y="118" text-anchor="middle" fill="#f97c4f" font-size="9">Group A</text>
+          <text x="470" y="118" text-anchor="middle" fill="#4f9cf9" font-size="9">Group B</text>
+          <line x1="365" y1="122" x2="365" y2="152" stroke="#f97c4f" stroke-width="1.5"/>
+          <line x1="415" y1="122" x2="415" y2="152" stroke="#a78bfa" stroke-width="1.5"/>
+          <line x1="365" y1="122" x2="415" y2="122" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="365" y="165" text-anchor="middle" fill="#f97c4f" font-size="9">A1</text>
+          <text x="415" y="165" text-anchor="middle" fill="#a78bfa" font-size="9">A2</text>
+          <line x1="450" y1="122" x2="450" y2="152" stroke="#4f9cf9" stroke-width="1.5"/>
+          <line x1="490" y1="122" x2="490" y2="152" stroke="#4ade80" stroke-width="1.5"/>
+          <line x1="450" y1="122" x2="490" y2="122" stroke="#4f9cf9" stroke-width="1.5"/>
+          <text x="450" y="165" text-anchor="middle" fill="#4f9cf9" font-size="9">B1</text>
+          <text x="490" y="165" text-anchor="middle" fill="#4ade80" font-size="9">B2</text>
+          <text x="430" y="210" text-anchor="middle" fill="#f97c4f" font-size="9">▼ Splitting downward</text>
+        </svg>
+        <p class="caption">Fig 12: Hierarchical Clustering — Agglomerative (bottom-up) vs Divisive (top-down) Dendrogram</p>
+      </div>
+
+      <h3>Linkage Criteria (for Agglomerative)</h3>
+      <p>How to measure distance between two clusters (sets of points)?</p>
+      <table>
+        <tr><th>Linkage Type</th><th>Distance = ?</th><th>Effect</th></tr>
+        <tr><td>Single Linkage (MIN)</td><td>Distance between closest pair</td><td>Elongated, chain-like clusters ("chaining" effect)</td></tr>
+        <tr><td>Complete Linkage (MAX)</td><td>Distance between farthest pair</td><td>Compact, tight clusters</td></tr>
+        <tr><td>Average Linkage (UPGMA)</td><td>Mean distance of all pairs</td><td>Balanced, robust to outliers</td></tr>
+        <tr><td>Ward's Method</td><td>Increase in total inertia after merge</td><td>Minimizes variance — often best in practice</td></tr>
+      </table>
+
+      <h3>Agglomerative vs Divisive Comparison</h3>
+      <table>
+        <tr><th>Property</th><th>Agglomerative</th><th>Divisive</th></tr>
+        <tr><td>Direction</td><td>Bottom-up (merges)</td><td>Top-down (splits)</td></tr>
+        <tr><td>Complexity</td><td>O(n³) or O(n² log n)</td><td>O(2ⁿ) worst case</td></tr>
+        <tr><td>Common use</td><td>Very widely used (scikit-learn default)</td><td>Less common; DIANA algorithm</td></tr>
+        <tr><td>Accuracy small clusters</td><td>Less accurate (merges greedily)</td><td>More globally aware</td></tr>
+        <tr><td>Accuracy large clusters</td><td>Good</td><td>Better (sees whole picture first)</td></tr>
+      </table>
+
+      <h3>Key Advantage of Hierarchical over K-Means</h3>
+      <p>No need to specify K before running — the dendrogram can be "cut" at any level. Also captures multi-scale cluster structure and is deterministic (no random initialization).</p>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">7. a) Hard vs Soft Clustering differences &nbsp; b) Explain Spectral Clustering in detail.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Part a) Hard vs Soft Clustering</h3>
+      <table>
+        <tr><th>Property</th><th>Hard Clustering</th><th>Soft Clustering</th></tr>
+        <tr><td>Membership</td><td>Binary: 0 or 1</td><td>Real-valued: uᵢⱼ ∈ [0,1]</td></tr>
+        <tr><td>Uniqueness</td><td>Each point in exactly 1 cluster</td><td>Each point in all clusters with varying degrees</td></tr>
+        <tr><td>Ambiguity</td><td>Forced assignment even for boundary points</td><td>Boundary points get near-equal membership</td></tr>
+        <tr><td>Examples</td><td>K-Means, DBSCAN, Hierarchical</td><td>Fuzzy C-Means, GMM, Spectral Clustering</td></tr>
+        <tr><td>Constraint</td><td>Σⱼ uᵢⱼ = 1; each uᵢⱼ ∈ {0,1}</td><td>Σⱼ uᵢⱼ = 1; each uᵢⱼ ∈ [0,1]</td></tr>
+        <tr><td>Best for</td><td>Well-separated clusters</td><td>Overlapping clusters, uncertainty quantification</td></tr>
+      </table>
+      <p><em>Example:</em> A news article about "climate change impact on economy" may belong 70% to Environment cluster and 30% to Economics cluster — soft clustering captures this naturally; hard clustering forces a binary choice.</p>
+
+      <hr class="divider">
+
+      <h3>Part b) Spectral Clustering</h3>
+      <div class="def-box">"Spectral Clustering is a graph-based technique that uses eigenvectors of the graph Laplacian matrix to embed data into a low-dimensional space where standard clustering (like K-Means) can separate non-convex or irregularly shaped clusters."</div>
+
+      <h3>Motivation</h3>
+      <p>K-Means fails for non-convex clusters (concentric rings, interlocking crescents). Spectral Clustering converts the problem into a graph partitioning problem, where <em>connectivity</em> matters more than Euclidean distance.</p>
+
+      <h3>Algorithm Steps</h3>
+      <ol>
+        <li><strong>Construct Similarity Graph:</strong> Build a weighted graph where nodes = data points, edges = pairwise similarities w(i,j).
+          <ul>
+            <li>Gaussian kernel: w(i,j) = exp(-||xᵢ - xⱼ||² / 2σ²)</li>
+            <li>K-nearest neighbor graph: connect each point to its K nearest neighbors</li>
+          </ul>
+        </li>
+        <li><strong>Compute Graph Laplacian:</strong>
+          <ul>
+            <li>Degree matrix D: Dᵢᵢ = Σⱼ w(i,j)</li>
+            <li>Unnormalized Laplacian: L = D - W</li>
+            <li>Normalized Laplacian: Lₙₒᵣₘ = D⁻¹/²LD⁻¹/²</li>
+          </ul>
+        </li>
+        <li><strong>Compute Eigenvectors:</strong> Find the K smallest eigenvectors of L (corresponding to K smallest eigenvalues). Stack them as rows to form matrix U ∈ ℝⁿˣᴷ</li>
+        <li><strong>Embed Data:</strong> Each data point xᵢ is now represented by the i-th row of U — a K-dimensional vector</li>
+        <li><strong>Apply K-Means</strong> on the rows of U to obtain final cluster assignments</li>
+      </ol>
+
+      <h3>Why Eigenvectors?</h3>
+      <p>The smallest eigenvectors of the Laplacian capture the <strong>fundamental connectivity structure</strong> of the graph. Points in the same cluster have similar eigenvector values because they are well-connected; points in different clusters have distinct values. The eigenvalue gap (between the K-th and (K+1)-th eigenvalue) indicates the natural number of clusters.</p>
+
+      <h3>Advantages of Spectral Clustering</h3>
+      <ul>
+        <li>Handles non-convex, non-spherical cluster shapes (unlike K-Means)</li>
+        <li>Based on solid mathematical theory (spectral graph theory)</li>
+        <li>Can cluster graphs and networks directly (no feature vectors needed)</li>
+        <li>Effective for image segmentation, community detection in social networks</li>
+      </ul>
+
+      <h3>Disadvantages</h3>
+      <ul>
+        <li>Computationally expensive: O(n³) for eigendecomposition — not scalable to very large datasets</li>
+        <li>Still requires specifying K</li>
+        <li>Sensitive to choice of similarity function and σ parameter</li>
+        <li>Memory: O(n²) for the similarity matrix</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">8. Provide a detailed explanation of the Fuzzy C-Means or Rough K-Means algorithm.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Fuzzy C-Means (FCM)</h3>
+      <div class="def-box">"Fuzzy C-Means is a soft clustering algorithm where each data point has a degree of membership (fuzzy coefficient) to each cluster, and cluster centers are updated as weighted averages based on these memberships."</div>
+
+      <h3>Key Difference from K-Means</h3>
+      <p>In K-Means: point belongs to ONE cluster (hard assignment). In FCM: point belongs to ALL clusters with different membership degrees uᵢⱼ ∈ [0,1] where Σⱼ uᵢⱼ = 1 for every point i.</p>
+
+      <h3>FCM Objective Function</h3>
+      <div class="formula">Jₘ = Σᵢ₌₁ⁿ Σⱼ₌₁ᶜ (uᵢⱼ)ᵐ × ||xᵢ - cⱼ||²</div>
+      <p>where:</p>
+      <ul>
+        <li>uᵢⱼ = membership of point xᵢ in cluster j</li>
+        <li>cⱼ = fuzzy centroid of cluster j</li>
+        <li>m = fuzzifier parameter (m &gt; 1; typically m=2). As m→1, FCM approaches K-Means; as m→∞, all memberships → 1/C (uniform)</li>
+      </ul>
+
+      <h3>FCM Algorithm Steps</h3>
+      <ol>
+        <li><strong>Initialize:</strong> Randomly initialize membership matrix U (all rows sum to 1)</li>
+        <li><strong>Compute fuzzy centroids:</strong>
+          <div class="formula">cⱼ = [Σᵢ (uᵢⱼ)ᵐ × xᵢ] / [Σᵢ (uᵢⱼ)ᵐ]</div>
+        </li>
+        <li><strong>Update membership values:</strong>
+          <div class="formula">uᵢⱼ = 1 / Σₖ [||xᵢ - cⱼ|| / ||xᵢ - cₖ||]^(2/(m-1))</div>
+          Points closer to centroid j get higher membership to cluster j
+        </li>
+        <li><strong>Repeat</strong> steps 2–3 until ||U_new - U_old|| &lt; ε (convergence)</li>
+        <li><strong>Defuzzify:</strong> Assign each point to the cluster with highest membership (if hard labels needed)</li>
+      </ol>
+
+      <h3>FCM Example (m=2, C=2 clusters)</h3>
+      <p>A point x that is equidistant from both centroids gets u₁ = u₂ = 0.5 — it is on the fuzzy boundary. A point very close to centroid 1 gets u₁ = 0.95, u₂ = 0.05.</p>
+
+      <h3>Rough K-Means</h3>
+      <div class="def-box">"Rough K-Means is based on Rough Set Theory, where each cluster has an approximation region: a LOWER APPROXIMATION (definitely in cluster) and an UPPER APPROXIMATION (possibly in cluster)."</div>
+      <ul>
+        <li><strong>Lower approximation:</strong> Points exclusively close to one centroid</li>
+        <li><strong>Upper approximation:</strong> Points within threshold of multiple centroids (boundary points)</li>
+        <li>Boundary points are shared between clusters (counted in multiple upper approximations)</li>
+        <li>Centroid update considers both lower approximation (weight w_l) and boundary points (weight w_u, where w_l &gt; w_u)</li>
+      </ul>
+
+      <h3>FCM vs K-Means vs Rough K-Means</h3>
+      <table>
+        <tr><th>Algorithm</th><th>Membership</th><th>Handles Overlap</th><th>Computational Cost</th></tr>
+        <tr><td>K-Means</td><td>Hard (0 or 1)</td><td>No</td><td>Low</td></tr>
+        <tr><td>FCM</td><td>Fuzzy [0,1]</td><td>Yes — gracefully</td><td>Medium</td></tr>
+        <tr><td>Rough K-Means</td><td>Rough sets (lower/upper approx)</td><td>Yes — with boundary regions</td><td>Medium</td></tr>
+      </table>
+
+      <h3>Applications of FCM</h3>
+      <ul>
+        <li>Medical image segmentation (MRI brain tissue segmentation)</li>
+        <li>Document clustering where topics overlap</li>
+        <li>Remote sensing image analysis</li>
+        <li>Anomaly detection in network traffic</li>
+      </ul>
+
+      <h3>Advantages of FCM</h3>
+      <ul>
+        <li>More realistic for overlapping clusters than K-Means</li>
+        <li>Provides confidence measure (membership) for each assignment</li>
+        <li>Less affected by outliers than K-Means (outliers get low membership everywhere)</li>
+      </ul>
+    </div></div>
+  </div>
+
+  <div class="qa-card">
+    <div class="qa-q" onclick="toggle(this)"><span class="q-text">9 &amp; 10. Describe Data Partitioning techniques — Horizontal, Vertical, and Functional partitioning.</span><span class="marks">10 Marks</span><span class="chevron">▼</span></div>
+    <div class="qa-a"><div class="answer">
+      <h3>Data Partitioning — Overview</h3>
+      <div class="def-box">"Data Partitioning is the process of dividing a large database or dataset into smaller, more manageable segments (partitions) to improve query performance, storage efficiency, scalability, and parallel processing."</div>
+
+      <h3>Why Partition Data?</h3>
+      <ul>
+        <li>Improves query performance by limiting data scan to relevant partition</li>
+        <li>Enables parallel processing across multiple nodes/servers</li>
+        <li>Simplifies data management, archiving, and maintenance</li>
+        <li>Essential for distributed databases and big data systems</li>
+      </ul>
+
+      <h3>1. Horizontal Partitioning (Sharding)</h3>
+      <div class="def-box">"Divides data by ROWS — each partition contains a subset of records with the same schema (all columns), but different tuples."</div>
+
+      <div class="diagram-wrap">
+        <svg viewBox="0 0 500 180" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:500px">
+          <!-- Original table -->
+          <rect x="10" y="20" width="120" height="140" rx="4" fill="#1a2540" stroke="#4f9cf9" stroke-width="1.5"/>
+          <rect x="10" y="20" width="120" height="25" rx="4" fill="#4f9cf9" opacity="0.3"/>
+          <text x="70" y="37" text-anchor="middle" fill="#4f9cf9" font-size="10" font-weight="bold">Customer Table</text>
+          <text x="70" y="58" text-anchor="middle" fill="#94a3b8" font-size="9">Row 1 (North)</text>
+          <text x="70" y="75" text-anchor="middle" fill="#94a3b8" font-size="9">Row 2 (North)</text>
+          <text x="70" y="92" text-anchor="middle" fill="#94a3b8" font-size="9">Row 3 (South)</text>
+          <text x="70" y="109" text-anchor="middle" fill="#94a3b8" font-size="9">Row 4 (East)</text>
+          <text x="70" y="126" text-anchor="middle" fill="#94a3b8" font-size="9">Row 5 (South)</text>
+          <text x="70" y="143" text-anchor="middle" fill="#94a3b8" font-size="9">Row 6 (East)</text>
+          <!-- Arrow -->
+          <text x="148" y="95" fill="#4ade80" font-size="18">→</text>
+          <!-- Partition 1 North -->
+          <rect x="175" y="20" width="95" height="65" rx="4" fill="#162b1e" stroke="#4ade80" stroke-width="1.5"/>
+          <text x="222" y="36" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="bold">North Shard</text>
+          <text x="222" y="53" text-anchor="middle" fill="#94a3b8" font-size="9">Row 1</text>
+          <text x="222" y="68" text-anchor="middle" fill="#94a3b8" font-size="9">Row 2</text>
+          <!-- Partition 2 South -->
+          <rect x="280" y="20" width="95" height="65" rx="4" fill="#2a1f10" stroke="#f97c4f" stroke-width="1.5"/>
+          <text x="327" y="36" text-anchor="middle" fill="#f97c4f" font-size="9" font-weight="bold">South Shard</text>
+          <text x="327" y="53" text-anchor="middle" fill="#94a3b8" font-size="9">Row 3</text>
+          <text x="327" y="68" text-anchor="middle" fill="#94a3b8" font-size="9">Row 5</text>
+          <!-- Partition 3 East -->
+          <rect x="385" y="20" width="95" height="65" rx="4" fill="#2a1a2e" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="432" y="36" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="bold">East Shard</text>
+          <text x="432" y="53" text-anchor="middle" fill="#94a3b8" font-size="9">Row 4</text>
+          <text x="432" y="68" text-anchor="middle" fill="#94a3b8" font-size="9">Row 6</text>
+          <text x="280" y="110" text-anchor="middle" fill="#e8c97e" font-size="10">Same schema — different rows per partition</text>
+        </svg>
+        <p class="caption">Fig 13: Horizontal Partitioning — Rows split across shards by region attribute</p>
+      </div>
+
+      <p><strong>Partitioning Strategies:</strong></p>
+      <ul>
+        <li><strong>Range Partitioning:</strong> Based on value range (e.g., customer_id 1-1000 → Shard 1, 1001-2000 → Shard 2)</li>
+        <li><strong>Hash Partitioning:</strong> hash(key) % n determines partition — ensures even distribution</li>
+        <li><strong>List Partitioning:</strong> Explicit list of values per partition (e.g., country IN ('India','China') → Asia partition)</li>
+        <li><strong>Round-Robin:</strong> Records distributed cyclically — simplest load balancing</li>
+      </ul>
+      <p><strong>Use cases:</strong> Large tables queried by region/time; multi-tenant applications; database sharding in distributed systems (MongoDB, Cassandra, HBase)</p>
+
+      <h3>2. Vertical Partitioning</h3>
+      <div class="def-box">"Divides data by COLUMNS — each partition contains a subset of attributes for all rows, typically sharing the primary key for reconstruction."</div>
+      <ul>
+        <li>Frequently accessed columns in one partition (hot partition); rarely accessed in another (cold partition)</li>
+        <li>Reduces I/O by reading only relevant columns — critical for columnar analytics (OLAP)</li>
+        <li><em>Example:</em> Users table split into (user_id, name, email — accessed every login) and (user_id, address, bio, preferences — accessed rarely)</li>
+        <li>Implemented natively in columnar databases: Apache Parquet, Apache ORC, Amazon Redshift, Google BigQuery</li>
+      </ul>
+      <p><strong>Advantages:</strong> Faster column-scans, better cache utilization, easier column-level compression</p>
+      <p><strong>Disadvantages:</strong> Joins needed to reconstruct full records, complex maintenance</p>
+
+      <h3>3. Functional Partitioning</h3>
+      <div class="def-box">"Divides data based on the FUNCTION or domain it serves — different types of data go to specialized storage nodes optimized for that data type or access pattern."</div>
+      <ul>
+        <li>User account data → RDBMS (transactions, ACID compliance)</li>
+        <li>Product catalog → Document store (MongoDB — flexible schema)</li>
+        <li>Session/cache data → Key-value store (Redis — fast reads)</li>
+        <li>User activity logs → Time-series DB (InfluxDB, Cassandra)</li>
+        <li>Search indexes → Elasticsearch</li>
+      </ul>
+      <p>This is the foundation of <strong>polyglot persistence</strong> in microservices architecture — each service owns and uses the best-fit database for its domain.</p>
+
+      <h3>Comparison Table</h3>
+      <table>
+        <tr><th>Type</th><th>Split By</th><th>Schema</th><th>Key Benefit</th></tr>
+        <tr><td>Horizontal</td><td>Rows (records)</td><td>Same in all partitions</td><td>Scale-out, load balancing, parallel queries</td></tr>
+        <tr><td>Vertical</td><td>Columns (attributes)</td><td>Different per partition</td><td>Reduced I/O, column-level optimization</td></tr>
+        <tr><td>Functional</td><td>Data domain/type</td><td>Varies by storage type</td><td>Polyglot persistence, microservices</td></tr>
+      </table>
+
+      <div class="note">📌 Exam Tip: Horizontal = rows (sharding) — most common in distributed databases. Vertical = columns — most common in OLAP/data warehouses. Functional = by service domain — microservices architecture.</div>
+    </div></div>
+  </div>
+</div>
+
+<script>
+function showUnit(id) {
+  document.querySelectorAll('.unit').forEach(u => u.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function toggle(el) {
+  const card = el.parentElement;
+  const wasOpen = card.classList.contains('open');
+  // optional: close others: document.querySelectorAll('.qa-card.open').forEach(c => c.classList.remove('open'));
+  card.classList.toggle('open', !wasOpen);
+}
+// Open first card in each unit by default
+document.querySelectorAll('.qa-card:first-of-type').forEach(c => c.classList.add('open'));
+</script>
+</body>
+</html>
